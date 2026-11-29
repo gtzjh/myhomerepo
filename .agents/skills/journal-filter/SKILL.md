@@ -1,7 +1,7 @@
 ---
 name: journal-filter
 description: >
-  Apply a strict, user-maintained journal allowlist to ARS-Codex literature
+  Apply a strict, user-maintained journal allowlist to ARS literature
   retrieval. Use only when the user includes the literal activation token
   journal-filter or explicitly invokes $journal-filter. Never activate merely
   because the user invokes ARS or requests literature retrieval. Overlay the
@@ -69,8 +69,9 @@ must not expand the journal allowlist or change the activation boundary.
 
 ## ARS Integration
 
-1. Load the currently installed `ars-codex:academic-research-suite` skill and
-   follow its router and relevant workflow files at runtime.
+1. Load the installed ARS entry point or the corresponding literature
+   retrieval workflow available in the current agent environment. Follow its
+   routing and workflow instructions.
 2. Do not copy, edit, or pin a versioned path inside the ARS plugin cache.
 3. Apply this overlay only after the activation boundary above is satisfied.
 4. Support the ARS `lit-review`, `three-way-scan`, `full`, and
