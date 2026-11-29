@@ -1,4 +1,0 @@
-interface:
-  display_name: "LaTeX to Clean Word"
-  short_description: "Convert LaTeX into clean Word documents"
-  default_prompt: "Use $latex-to-clean-docx to convert a LaTeX document into a clean Word document while preserving cross-references."
