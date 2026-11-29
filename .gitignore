@@ -12,6 +12,9 @@
 
 # 其他
 !.agents/
+!.codex/
+!.pi/
+!.claude/
 .superpowers/
 
 # 环境变量与缓存
@@ -33,15 +36,6 @@
 *.lock
 !uv.lock
 !renv.lock
-
-################################################################################
-# 开发助手
-################################################################################
-.agents
-.codex
-.claude
-.superpowers
-.pi
 
 ################################################################################
 # Visual Studio Code
@@ -471,7 +465,6 @@ vignettes/*.pdf
 .Renviron
 
 # pkgdown site
-docs/
 
 # translation temp files
 po/*~
