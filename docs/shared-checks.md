@@ -50,3 +50,13 @@ badness --config "$HOME/myhomerepo/config/badness.toml" format --check .
 ```
 
 执行格式化时，使用同一配置并去掉 `--check`。
+
+## 其他检查与项目模板
+
+Semgrep 可以从项目根目录直接读取共享的 `.semgrep.yml`。
+
+```sh
+semgrep scan --config "$HOME/myhomerepo/config/.semgrep.yml" --error --strict
+```
+
+项目接入 lintr 时，将 `config/.lintr` 放在项目根目录。`config/templates/.pre-commit-config.yaml` 保留了各钩子所需的本地文件名和运行环境要求，复制到新项目后按需接入上述共享配置。`config/templates/.gitignore` 可作为项目忽略规则的起点。

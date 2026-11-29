@@ -1,0 +1,22 @@
+linters: linters_with_defaults(
+    defaults = all_linters(),
+    absolute_path_linter = absolute_path_linter(lax = FALSE),
+    backport_linter = backport_linter(r_version = "4.5.0"),
+    class_equals_linter = class_equals_linter(),
+    condition_message_linter = condition_message_linter(),
+    fixed_regex_linter = fixed_regex_linter(),
+    line_length_linter = line_length_linter(length = 80L),
+    nonportable_path_linter = nonportable_path_linter(lax = FALSE),
+    object_name_linter = object_name_linter(styles = c("snake_case", "symbols", "SNAKE_CASE")),
+    object_overwrite_linter = object_overwrite_linter(),
+    return_linter = return_linter(
+      return_style = "explicit",
+      allow_implicit_else = FALSE,
+      return_functions = c("abort", "cli_abort")
+    ),
+    undesirable_function_linter = undesirable_function_linter(
+      fun = modify_defaults(default_undesirable_functions, source = NULL)
+    ),
+    undesirable_operator_linter = undesirable_operator_linter(op = ":=")
+  )
+encoding: "UTF-8"

@@ -1,0 +1,226 @@
+rules:
+  - id: forbid-typing-cast
+    pattern-either:
+      - pattern: typing.cast(...)
+      - pattern: typing_extensions.cast(...)
+    message: "Avoid typing.cast(). Use a precise source type or narrow the value before use."
+    severity: ERROR
+    languages: [python]
+    metadata:
+      category: type-safety
+
+  - id: sql-injection-format
+    patterns:
+      - pattern-either:
+          - pattern: $CURSOR.execute(f"...", ...)
+          - pattern: $CURSOR.execute("..." % ..., ...)
+          - pattern: $CURSOR.execute("..." + ..., ...)
+      - pattern-not: $CURSOR.execute("..." % (), ...)
+    message: "SQL query uses string formatting. Use parameterized queries to prevent SQL injection"
+    severity: ERROR
+    languages: [python]
+    metadata:
+      category: security
+      cwe: "CWE-89: SQL Injection"
+
+  - id: weak-crypto-algorithm
+    pattern-either:
+      - pattern: hashlib.md5(..., usedforsecurity=False, ...)
+      - pattern: hashlib.sha1(..., usedforsecurity=False, ...)
+    message: "MD5/SHA1 are cryptographically weak. Use SHA256 or stronger"
+    severity: WARNING
+    languages: [python]
+    metadata:
+      category: security
+      cwe: "CWE-327: Use of a Broken or Risky Cryptographic Algorithm"
+
+  - id: hardcoded-password
+    pattern-regex: |-
+      (?:api_key|[A-Za-z0-9](?:password|passwd|pwd|secret|token))\s*=\s*["'][^"']{3,}["']
+    message: "Possible hardcoded credential detected"
+    severity: WARNING
+    languages: [python]
+    metadata:
+      category: security
+      cwe: "CWE-798: Use of Hard-coded Credentials"
+
+  - id: assert-used
+    pattern: assert $X
+    message: "assert statements are removed when Python is run with -O flag. Use proper error handling"
+    severity: WARNING
+    languages: [python]
+    metadata:
+      category: best-practice
+
+  - id: bare-except
+    patterns:
+      - pattern: |
+          try:
+              ...
+          except:
+              $...BEFORE
+              raise
+              $...AFTER
+      - pattern-not: |
+          try:
+              ...
+          except:
+              raise
+    message: "Bare except clause catches all exceptions. Specify exception types"
+    severity: WARNING
+    languages: [python]
+    metadata:
+      category: best-practice
+
+  - id: forbid-variadic-parameters
+    languages: [python]
+    severity: ERROR
+    message: "Do not define variadic positional or keyword parameters. Use explicit parameters."
+    patterns:
+      - pattern-either:
+          - pattern: |
+              def $FUNC(..., *$ARG, ...):
+                  ...
+          - pattern: |
+              def $FUNC(..., **$ARG):
+                  ...
+          - pattern: |
+              async def $FUNC(..., *$ARG, ...):
+                  ...
+          - pattern: |
+              async def $FUNC(..., **$ARG):
+                  ...
+          - pattern: "lambda $...BEFORE, *$ARG, $...AFTER: ..."
+          - pattern: "lambda $...BEFORE, **$ARG: ..."
+      - focus-metavariable: $ARG
+
+  - id: latex-no-texttt
+    languages: [regex]
+    severity: ERROR
+    message: "Do not use \\texttt; describe the method in natural language."
+    paths:
+      include: ["**/*.tex"]
+    patterns:
+      - pattern-regex: |-
+          (?<!\\)(?:\\\\)*\K\\texttt(?![A-Za-z@])
+      - pattern-not-regex: |-
+          (?m)(?<!\\)(?:\\\\)*%[^\r\n]*
+      - pattern-not-regex: |-
+          (?ms)^[ \t]*\\begin[ \t]*\{(verbatim\*?|Verbatim\*?|lstlisting\*?|minted\*?|comment)\}.*?^[ \t]*\\end[ \t]*\{\1\}
+      - pattern-not-regex: |-
+          (?<!\\)\\(?:verb\*?|lstinline)(?:\[[^\]\r\n]*\])?([^\w\s])[^\r\n]*?\1
+      - pattern-not-regex: |-
+          (?<!\\)\\mintinline(?:\[[^\]\r\n]*\])?\{[^{}\r\n]*\}(?:(\{(?:[^{}]++|(?1))*\})|([^\w\s{])[^\r\n]*?\2)
+
+  - id: latex-no-citation-variants
+    languages: [regex]
+    severity: ERROR
+    message: "Use \\cite for citations."
+    paths:
+      include: ["**/*.tex"]
+    patterns:
+      - pattern-regex: |-
+          (?<!\\)(?:\\\\)*\K\\(?:[Cc]ite(?:p|t|alt|alp|author|fullauthor|yearpar|year|num|online|title|date|url)|Cite|cites|[Pp]arencites?|[Tt]extcites?|[Aa]utocites?|[Ff]oot(?:full)?cites?|[Ff]ootcitetext|[Ss]martcites?|[Ff]ullcites?|supercites?)(?![A-Za-z@])
+      - pattern-not-regex: |-
+          (?m)(?<!\\)(?:\\\\)*%[^\r\n]*
+      - pattern-not-regex: |-
+          (?ms)^[ \t]*\\begin[ \t]*\{(verbatim\*?|Verbatim\*?|lstlisting\*?|minted\*?|comment)\}.*?^[ \t]*\\end[ \t]*\{\1\}
+      - pattern-not-regex: |-
+          (?<!\\)\\(?:verb\*?|lstinline)(?:\[[^\]\r\n]*\])?([^\w\s])[^\r\n]*?\1
+      - pattern-not-regex: |-
+          (?<!\\)\\mintinline(?:\[[^\]\r\n]*\])?\{[^{}\r\n]*\}(?:(\{(?:[^{}]++|(?1))*\})|([^\w\s{])[^\r\n]*?\2)
+
+  - id: latex-no-display-math-alternatives
+    languages: [regex]
+    severity: ERROR
+    message: "Use the equation environment for display mathematics."
+    paths:
+      include: ["**/*.tex"]
+    patterns:
+      - pattern-regex: |-
+          (?<!\\)(?:\\\\)*\K(?:\$\$|\\\[|\\begin[ \t\r\n]*\{(?:align\*?|alignat\*?|flalign\*?|xalignat\*?|xxalignat|gather\*?|multline\*?|eqnarray\*?|displaymath|equation\*)\})
+      - pattern-not-regex: |-
+          (?m)(?<!\\)(?:\\\\)*%[^\r\n]*
+      - pattern-not-regex: |-
+          (?ms)^[ \t]*\\begin[ \t]*\{(verbatim\*?|Verbatim\*?|lstlisting\*?|minted\*?|comment)\}.*?^[ \t]*\\end[ \t]*\{\1\}
+      - pattern-not-regex: |-
+          (?<!\\)\\(?:verb\*?|lstinline)(?:\[[^\]\r\n]*\])?([^\w\s])[^\r\n]*?\1
+      - pattern-not-regex: |-
+          (?<!\\)\\mintinline(?:\[[^\]\r\n]*\])?\{[^{}\r\n]*\}(?:(\{(?:[^{}]++|(?1))*\})|([^\w\s{])[^\r\n]*?\2)
+
+  - id: latex-no-command-definitions
+    languages: [regex]
+    severity: ERROR
+    message: "Do not define or redefine LaTeX commands."
+    paths:
+      include: ["**/*.tex"]
+    patterns:
+      - pattern-regex: |-
+          (?<!\\)(?:\\\\)*\K\\(?:newcommand|renewcommand|providecommand|DeclareRobustCommand|NewDocumentCommand|RenewDocumentCommand|ProvideDocumentCommand|DeclareDocumentCommand|DeclareMathOperator|DeclarePairedDelimiter|def|gdef|edef|xdef)(?![A-Za-z@])
+      - pattern-not-regex: |-
+          (?m)(?<!\\)(?:\\\\)*%[^\r\n]*
+      - pattern-not-regex: |-
+          (?ms)^[ \t]*\\begin[ \t]*\{(verbatim\*?|Verbatim\*?|lstlisting\*?|minted\*?|comment)\}.*?^[ \t]*\\end[ \t]*\{\1\}
+      - pattern-not-regex: |-
+          (?<!\\)\\(?:verb\*?|lstinline)(?:\[[^\]\r\n]*\])?([^\w\s])[^\r\n]*?\1
+      - pattern-not-regex: |-
+          (?<!\\)\\mintinline(?:\[[^\]\r\n]*\])?\{[^{}\r\n]*\}(?:(\{(?:[^{}]++|(?1))*\})|([^\w\s{])[^\r\n]*?\2)
+
+  - id: latex-no-forced-line-breaks
+    languages: [regex]
+    severity: ERROR
+    message: "Do not force line breaks in LaTeX text."
+    paths:
+      include: ["**/*.tex"]
+    patterns:
+      - pattern-regex: |-
+          (?<!\\)(?:\\\\)*\K\\(?:newline(?![A-Za-z@])|linebreak(?![A-Za-z@])(?:[ \t]*\[4\]|(?![ \t]*\[)))
+      - pattern-not-regex: |-
+          (?m)(?<!\\)(?:\\\\)*%[^\r\n]*
+      - pattern-not-regex: |-
+          (?ms)^[ \t]*\\begin[ \t]*\{(verbatim\*?|Verbatim\*?|lstlisting\*?|minted\*?|comment)\}.*?^[ \t]*\\end[ \t]*\{\1\}
+      - pattern-not-regex: |-
+          (?<!\\)\\(?:verb\*?|lstinline)(?:\[[^\]\r\n]*\])?([^\w\s])[^\r\n]*?\1
+      - pattern-not-regex: |-
+          (?<!\\)\\mintinline(?:\[[^\]\r\n]*\])?\{[^{}\r\n]*\}(?:(\{(?:[^{}]++|(?1))*\})|([^\w\s{])[^\r\n]*?\2)
+
+  - id: latex-no-markdown-comment-headings
+    languages: [regex]
+    severity: ERROR
+    message: "Do not use Markdown headings in LaTeX comments."
+    paths:
+      include: ["**/*.tex"]
+    patterns:
+      - pattern-regex: |-
+          (?m)^[ \t]*%[ \t]*#{1,6}(?:[ \t]+|$)
+      - pattern-not-regex: |-
+          (?ms)^[ \t]*\\begin[ \t]*\{(verbatim\*?|Verbatim\*?|lstlisting\*?|minted\*?|comment)\}.*?^[ \t]*\\end[ \t]*\{\1\}
+
+  - id: bibtex-no-misc
+    languages: [regex]
+    severity: ERROR
+    message: "Do not use @misc. Use the BibTeX entry type matching the publication status."
+    paths:
+      include: ["**/*.bib"]
+    pattern-regex: |-
+      (?i)@\s*misc\s*[{(]
+
+  - id: bibtex-citation-key-max-length
+    languages: [regex]
+    severity: ERROR
+    message: "BibTeX citation keys must not exceed 40 characters."
+    paths:
+      include: ["**/*.bib"]
+    patterns:
+      - pattern-regex: |-
+          (?i)@[ \t\r\n]*(?!(?:comment|string|preamble)\b)[a-z][a-z0-9_-]*[ \t\r\n]*[{(][ \t\r\n]*[^,\s{}]{41,}[ \t\r\n]*,
+      - pattern-not-regex: |-
+          (?is)@\s*comment\s*(\{(?:[^{}]++|(?1))*\})
+      - pattern-not-regex: |-
+          (?is)@\s*comment\s*(\((?:[^()]++|(?1))*\))
+      - pattern-not-regex: |-
+          (?s)=[ \t\r\n]*(\{(?:[^{}]++|(?1))*\})
+      - pattern-not-regex: |-
+          (?s)=[ \t\r\n]*"(?:[^"\\]|\\.)*"
+      - pattern-not-regex: |-
+          (?m)^[ \t]*%[^\r\n]*
