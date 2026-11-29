@@ -1,0 +1,37 @@
+{
+  "version": 2,
+  "skills": {
+    "nature-polishing": {
+      "source": "Yuan1z0825/nature-skills",
+      "commit": "efcd39d975ef7db817c9513e91ea83f6556739eb",
+      "sourceType": "github",
+      "skillPath": "skills/nature-polishing/SKILL.md",
+      "computedHash": "0d097f7d8f39dfd1cd30cb8ab449519ea6b607ac6f0d21b8641e3ec4d4323d67",
+      "installMode": "copy"
+    },
+    "nature-ref-verifier": {
+      "source": "Yuan1z0825/nature-skills",
+      "commit": "efcd39d975ef7db817c9513e91ea83f6556739eb",
+      "sourceType": "github",
+      "skillPath": "skills/nature-ref-verifier/SKILL.md",
+      "computedHash": "4503ebe94c7b22b13322567ef9711904a5b6cf5485e9818fd0cfc64beaf9d28b",
+      "installMode": "copy"
+    },
+    "nature-shared": {
+      "source": "Yuan1z0825/nature-skills",
+      "commit": "efcd39d975ef7db817c9513e91ea83f6556739eb",
+      "sourceType": "github",
+      "skillPath": "skills/nature-shared/SKILL.md",
+      "computedHash": "fc24bdfe7adbc24b82203bfc352e58a9cbb4d28e75f0f0d662ead7ee5d55e6a5",
+      "installMode": "copy"
+    },
+    "nature-writing": {
+      "source": "Yuan1z0825/nature-skills",
+      "commit": "efcd39d975ef7db817c9513e91ea83f6556739eb",
+      "sourceType": "github",
+      "skillPath": "skills/nature-writing/SKILL.md",
+      "computedHash": "ebf251effcc35da9c9417a47807175ad917a7fcf17335f0dbd8ea0e6ed108e00",
+      "installMode": "copy"
+    }
+  }
+}

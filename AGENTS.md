@@ -1,6 +1,8 @@
 # AGENTS
 
-这是个人 Home Repo，用于从 `~/myhomerepo` 启动 agent 会话。共享技能位于 [skills/](skills/)，按任务读取对应的 `SKILL.md`。共享提示词位于 [prompts/](prompts/)。共享格式化和静态检查配置位于本仓库根目录。进入项目工作前，先核对目标仓库与工作区，再阅读该项目适用的 `AGENTS.md`。
+这是个人 Home Repo，用于从 `~/myhomerepo` 启动 agent 会话。共享技能位于 [skills/](skills/)，按任务读取对应的 `SKILL.md`。共享格式化和静态检查配置位于本仓库根目录。进入项目工作前，先核对目标仓库与工作区，再阅读该项目适用的 `AGENTS.md`。
+
+按当前步骤要执行的动作选择下方入口。混合任务进入下一步时再补读对应文件。同一 Agent 复用当前上下文中已有的规则，给子 Agent 传入其当前任务所需的入口。仓库中存在某种文件、用户提到某种语言或工具使用该语言实现，均不单独触发开发规则。
 
 
 ## 通用规则
@@ -46,10 +48,8 @@
 
 ## 代码开发
 
-涉及 Python 或 R 代码开发时，按任务加载以下技能。
-
-- [Python 规则](rules/python.md)
-- [R 规则](rules/R.md)
+- 编写或修改 Python 代码时，读取 [Python 规则](rules/python.md)。
+- 仅在编写或修改 R 代码时启用 [R 数据科学技能](skills/r-for-data-science/SKILL.md)。
 
 
 每次新增或修改 Python 或 R 文件后，负责修改的 Agent 应立即从仓库根目录主动检查本次改动的所有 Python 和 R 文件，无需等待暂存或提交。运行前，确保当前环境可调用 pre-commit 及对应钩子所需的工具，并已按项目配置准备好相关依赖。
@@ -63,33 +63,14 @@ pre-commit run --files path/to/file.py path/to/file.R
 
 ## 学术写作
 
-涉及学术文章 正文、补充材料和审稿人回复写作时，必须加载以下规则：
+撰写或修改论文正文、补充材料和审稿回复时，先读取 [通用写作规则](rules/writing-general.md)。
 
-- rules/academic-writing.md
+- 根据材料起草正文或补充材料、重建论证时，进入 [nature-writing](skills/nature-writing/SKILL.md)。润色已有段落时，进入 [nature-polishing](skills/nature-polishing/SKILL.md)。替换指定词语、统一术语等局部修改可直接按适用的写作规则处理。
+- 撰写或修改审稿回复时，另读 [审稿回复规则](rules/writing-response.md)。涉及同步修改稿件时，再按具体修改进入相应写作入口。
+- 编辑 LaTeX 稿件或 BibTeX 书目时，读取 [LaTeX 写作规范](rules/writing-latex.md)。将 LaTeX 导出为 Word 时，按该规范的导出要求使用 [tex2docx](skills/tex2docx/SKILL.md)。
+- Nature 技能需要共享资料时，仅读取该技能指向的 `skills/nature-shared/` 内的具体文件。
 
-按需加载以下技能：
+## 文献检索
 
-- skills/nature-shared
-- skills/nature-writing
-- skills/nature-polishing
-
-需要查询文献时，加载以下技能：
-
-- skills/journal-filter
-- skills/nature-shared
-- skills/nature-ref-verifier
-
-
-## 论文格式处理
-
-加载 `skills/tex2docx` 可用于执行从 latex 到 docx 的格式转换
-
-- 没有用户明确要求，默认不编译。
-- 所有转换：调用 @tex2docx；letter 纸张；左右页边距 3.18cm，上下 2.54cm；`pnas.csl` 引文样式；各级标题不加 x.x.x 序号。
-- `main.tex`、`si.tex`：`pnas.docx` 模板，Arial，10pt；`si.tex` 不加行号。
-- `response_reviewer1/2/3.tex`：`response.docx` 模板。
-
-
-## 文献阅读
-
-加载 `prompts/literature-interpretation.md`
+- 查找文献时使用相应的检索流程。用户给出独立触发词 `journal-filter` 或显式调用 `$journal-filter` 时，才加载[期刊白名单](skills/journal-filter/SKILL.md)。
+- 核对已有文献条目的作者、DOI、卷页等字段时，进入 [nature-ref-verifier](skills/nature-ref-verifier/SKILL.md)。核对一篇文献能否支持某项论断时，查阅原文中对应的证据。

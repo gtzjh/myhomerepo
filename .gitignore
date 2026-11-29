@@ -6,6 +6,14 @@
 /.worktree/
 /.worktrees/
 
+# 文档目录
+!docs/
+!doc/
+
+# 其他
+!.agents/
+.superpowers/
+
 # 环境变量与缓存
 .env
 .cache

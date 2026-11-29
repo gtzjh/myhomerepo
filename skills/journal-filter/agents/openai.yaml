@@ -1,7 +1,0 @@
-interface:
-  display_name: "Journal Filter"
-  short_description: "Filter ARS searches with an approved journal list"
-  default_prompt: "Use $journal-filter to search the approved journal whitelist for literature on my topic."
-
-policy:
-  allow_implicit_invocation: true
