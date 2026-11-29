@@ -19,8 +19,14 @@
 ## 工作区隔离
 
 - Git 主工作区以 `git worktree list --porcelain` 的第一个 worktree 为准，当前 worktree 根目录以 `git rev-parse --show-toplevel` 为准
-- 开新的branch，要为它创建独立worktree，新 worktree 放在主工作区根目录的 `.worktree/`
-- 确保主工作区根目录的 `.gitignore` 中有独立一行 `/.worktree/`
+- 开新的branch，要为它创建独立worktree，新 worktree 放在主工作区根目录的 `.worktrees/`
+- 确保主工作区根目录的 `.gitignore` 中有独立一行 `/.worktrees/`
+
+## 临时目录
+
+- 项目工作需要创建临时文件的，统一在项目根目录下设 `.tmp/` 目录，并创建以日期、时间和任务内容明明的子目录，统一按照 `<日期>-<时分秒>-<任务名称缩写>` 对子目录命名，如 `20261109-180907-DoSomeThing`
+- 若没有指定项目工作目录或创建失败，则统一以本 `myhomerepo` 项目下的 `.tmp/` 目录作为临时目录
+- `.tmp/` 目录下，根据每次任务的内容、时间来明明临时工作
 
 
 ## 版本控制
