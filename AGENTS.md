@@ -2,9 +2,10 @@
 
 这是个人 Home Repo，用于从 `~/myhomerepo` 启动 agent 会话。共享技能位于 [skills/](skills/)，按任务读取对应的 `SKILL.md`。共享提示词位于 [prompts/](prompts/)。共享格式化和静态检查配置位于本仓库根目录。进入项目工作前，先核对目标仓库与工作区，再阅读该项目适用的 `AGENTS.md`。
 
+
 ## 通用规则
 
-- 不允许修改项目仓库的 AGENTS 文档
+- 不允许修改全局、工作项目仓库、本`myhomerepo`的 AGENTS 文档
 - 对话文字默认使用简体中文
 - 主动向用户提问未明确说明的事项，已知且相互独立的问题一次提出，有依赖的问题按顺序提问。
 - 编写任务计划，需明确：
@@ -22,8 +23,9 @@
 - 确保主工作区根目录的 `.gitignore` 中有独立一行 `/.worktree/`
 
 
-## 提交
+## 版本控制
 
+- 使用 git 进行版本控制
 - Git commit 使用中文摘要和分点正文；每一点至少写明修改对象（文件、模块或函数）和具体变更。路径、标识符和库名保留原文。
 
 
@@ -35,9 +37,53 @@
 - 任何时候都优先使用 `utf-8` 编码而不是其他编码方式
 - 任何时候都优先使用相对路径而不是绝对路径
 
-## 语言规则
 
-涉及 Python 或 R 时，按任务读取对应文档。
+## 代码开发
+
+涉及 Python 或 R 代码开发时，按任务加载以下技能。
 
 - [Python 规则](rules/python.md)
 - [R 规则](rules/R.md)
+
+
+每次新增或修改 Python 或 R 文件后，负责修改的 Agent 应立即从仓库根目录主动检查本次改动的所有 Python 和 R 文件，无需等待暂存或提交。运行前，确保当前环境可调用 pre-commit 及对应钩子所需的工具，并已按项目配置准备好相关依赖。
+
+```sh
+pre-commit run --files path/to/file.py path/to/file.R
+```
+
+检查失败或工具自动改写文件后，核对并修正改动，从头重跑检查，全部通过后再运行动态测试。禁止跳过或抑制检查。提交时，已安装的钩子会自动复查暂存内容。
+
+
+## 学术写作
+
+涉及学术文章 正文、补充材料和审稿人回复写作时，必须加载以下规则：
+
+- rules/academic-writing.md
+
+按需加载以下技能：
+
+- skills/nature-shared
+- skills/nature-writing
+- skills/nature-polishing
+
+需要查询文献时，加载以下技能：
+
+- skills/journal-filter
+- skills/nature-shared
+- skills/nature-ref-verifier
+
+
+## 论文格式处理
+
+加载 `skills/tex2docx` 可用于执行从 latex 到 docx 的格式转换
+
+- 没有用户明确要求，默认不编译。
+- 所有转换：调用 @tex2docx；letter 纸张；左右页边距 3.18cm，上下 2.54cm；`pnas.csl` 引文样式；各级标题不加 x.x.x 序号。
+- `main.tex`、`si.tex`：`pnas.docx` 模板，Arial，10pt；`si.tex` 不加行号。
+- `response_reviewer1/2/3.tex`：`response.docx` 模板。
+
+
+## 文献阅读
+
+加载 `prompts/literature-interpretation.md`
