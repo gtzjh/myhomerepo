@@ -1,0 +1,231 @@
+version: 1
+policy: "hard_allowlist"
+validation: "fail_closed"
+last_verified: "2026-07-24"
+metadata_providers:
+  - "ISSN Portal"
+  - "Crossref"
+  - "OpenAlex"
+
+journals:
+  - canonical_title: "Cities"
+    aliases: []
+    issn_l: "0264-2751"
+    print_issn: "0264-2751"
+    electronic_issn: "1873-6084"
+    openalex_source_id: "S137445289"
+
+  - canonical_title: "Sustainable Cities and Society"
+    aliases:
+      - "SCS"
+    issn_l: "2210-6707"
+    print_issn: "2210-6707"
+    electronic_issn: "2210-6715"
+    openalex_source_id: "S163634330"
+
+  - canonical_title: "Applied Geography"
+    aliases:
+      - "Appl. Geogr."
+    issn_l: "0143-6228"
+    print_issn: "0143-6228"
+    electronic_issn: "1873-7730"
+    openalex_source_id: "S115443327"
+
+  - canonical_title: "npj Urban Sustainability"
+    aliases:
+      - "NPJ Urban Sustainability"
+    issn_l: "2661-8001"
+    print_issn: null
+    electronic_issn: "2661-8001"
+    openalex_source_id: "S4210223291"
+
+  - canonical_title: "Nature Communications"
+    aliases:
+      - "Nat Commun"
+      - "Nat. Commun."
+    issn_l: "2041-1723"
+    print_issn: null
+    electronic_issn: "2041-1723"
+    openalex_source_id: "S64187185"
+
+  - canonical_title: "Nature Cities"
+    aliases:
+      - "Nat Cities"
+      - "Nat. Cities"
+    issn_l: "2731-9997"
+    print_issn: null
+    electronic_issn: "2731-9997"
+    openalex_source_id: "S4390297069"
+
+  - canonical_title: "Urban Forestry & Urban Greening"
+    aliases:
+      - "Urban Forestry and Urban Greening"
+      - "Urban For. Urban Green."
+    issn_l: "1610-8167"
+    print_issn: "1618-8667"
+    electronic_issn: "1610-8167"
+    openalex_source_id: "S99909709"
+
+  - canonical_title: "Landscape and Urban Planning"
+    aliases:
+      - "Landscape & Urban Planning"
+      - "Landsc. Urban Plan."
+    issn_l: "0169-2046"
+    print_issn: "0169-2046"
+    electronic_issn: "1872-6062"
+    openalex_source_id: "S104597489"
+
+  - canonical_title: "Building and Environment"
+    aliases:
+      - "Building & Environment"
+      - "Build. Environ."
+    issn_l: "0360-1323"
+    print_issn: "0360-1323"
+    electronic_issn: "1873-684X"
+    openalex_source_id: "S56464651"
+
+  - canonical_title: "Annals of the American Association of Geographers"
+    aliases:
+      - "Annals of the AAG"
+      - "Annals AAG"
+    issn_l: "2469-4452"
+    print_issn: "2469-4452"
+    electronic_issn: "2469-4460"
+    openalex_source_id: "S2764498735"
+
+  - canonical_title: "Remote Sensing"
+    aliases:
+      - "Remote Sens."
+    issn_l: "2072-4292"
+    print_issn: null
+    electronic_issn: "2072-4292"
+    openalex_source_id: "S43295729"
+
+  - canonical_title: "Nature"
+    aliases: []
+    issn_l: "0028-0836"
+    print_issn: "0028-0836"
+    electronic_issn: "1476-4687"
+    openalex_source_id: "S137773608"
+
+  - canonical_title: "Science"
+    aliases: []
+    issn_l: "0036-8075"
+    print_issn: "0036-8075"
+    electronic_issn: "1095-9203"
+    openalex_source_id: "S3880285"
+
+  - canonical_title: "The Lancet"
+    aliases:
+      - "Lancet"
+    issn_l: "0140-6736"
+    print_issn: "0140-6736"
+    electronic_issn: "1474-547X"
+    openalex_source_id: "S49861241"
+
+  - canonical_title: "The Lancet Planetary Health"
+    aliases:
+      - "Lancet Planetary Health"
+      - "Lancet Planet Health"
+    issn_l: "2542-5196"
+    print_issn: null
+    electronic_issn: "2542-5196"
+    openalex_source_id: "S2898182138"
+
+  - canonical_title: "Nature Sustainability"
+    aliases:
+      - "Nat Sustain"
+      - "Nat. Sustain."
+    issn_l: "2398-9629"
+    print_issn: null
+    electronic_issn: "2398-9629"
+    openalex_source_id: "S4210188283"
+
+  - canonical_title: "Nature Climate Change"
+    aliases:
+      - "Nat Clim Chang"
+      - "Nat. Clim. Change"
+    issn_l: "1758-678X"
+    print_issn: "1758-678X"
+    electronic_issn: "1758-6798"
+    openalex_source_id: "S183584863"
+
+  - canonical_title: "Geophysical Research Letters"
+    aliases:
+      - "GRL"
+      - "Geophys. Res. Lett."
+    issn_l: "0094-8276"
+    print_issn: "0094-8276"
+    electronic_issn: "1944-8007"
+    openalex_source_id: "S36624081"
+
+  - canonical_title: "Habitat International"
+    aliases:
+      - "Habitat Int."
+    issn_l: "0197-3975"
+    print_issn: "0197-3975"
+    electronic_issn: "1873-5428"
+    openalex_source_id: "S4210229294"
+
+  - canonical_title: "Remote Sensing of Environment"
+    aliases:
+      - "RSE"
+      - "Remote Sens. Environ."
+    issn_l: "0034-4257"
+    print_issn: "0034-4257"
+    electronic_issn: "1879-0704"
+    openalex_source_id: "S141808269"
+
+  - canonical_title: "Humanities and Social Sciences Communications"
+    aliases:
+      - "Humanit Soc Sci Commun"
+      - "Humanit. Soc. Sci. Commun."
+    issn_l: "2662-9992"
+    print_issn: null
+    electronic_issn: "2662-9992"
+    openalex_source_id: "S4210206302"
+
+  - canonical_title: "IEEE Transactions on Geoscience and Remote Sensing"
+    aliases:
+      - "IEEE TGRS"
+      - "IEEE Trans. Geosci. Remote Sens."
+    issn_l: "0196-2892"
+    print_issn: "0196-2892"
+    electronic_issn: "1558-0644"
+    openalex_source_id: "S111326731"
+
+  - canonical_title: "GIScience & Remote Sensing"
+    aliases:
+      - "GIScience and Remote Sensing"
+      - "GISci. Remote Sens."
+    issn_l: "1548-1603"
+    print_issn: "1548-1603"
+    electronic_issn: "1943-7226"
+    openalex_source_id: "S7804318"
+
+  - canonical_title: "Proceedings of the National Academy of Sciences of the United States of America"
+    aliases:
+      - "Proceedings of the National Academy of Sciences"
+      - "PNAS"
+    issn_l: "0027-8424"
+    print_issn: "0027-8424"
+    electronic_issn: "1091-6490"
+    openalex_source_id: "S125754415"
+
+  - canonical_title: "Science Advances"
+    aliases:
+      - "Sci Adv"
+      - "Sci. Adv."
+    issn_l: "2375-2548"
+    print_issn: null
+    electronic_issn: "2375-2548"
+    openalex_source_id: "S2737427234"
+
+  - canonical_title: "Nature Geoscience"
+    aliases:
+      - "Nat Geosci"
+      - "Nat. Geosci."
+    issn_l: "1752-0894"
+    print_issn: "1752-0894"
+    electronic_issn: "1752-0908"
+    openalex_source_id: "S48977010"

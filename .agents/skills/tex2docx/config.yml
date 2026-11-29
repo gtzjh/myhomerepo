@@ -1,0 +1,3 @@
+csl: assets/csl/pnas.csl
+# reference_docx: assets/template/pnas.docx
+# pandoc: pandoc

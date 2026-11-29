@@ -1,0 +1,4 @@
+interface:
+  display_name: "tex2docx"
+  short_description: "Convert LaTeX to editable Word documents"
+  default_prompt: "Use $tex2docx to convert a LaTeX document to Word."
