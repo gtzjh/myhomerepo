@@ -1,5 +1,5 @@
 ---
-name: git-task-worktree
+name: git-worktree
 description: 为 Git 开发任务准备独立工作区。新建任务分支时检查冲突并固定本地基准提交，续做任务时验证并复用原 worktree。仅查看、解释或评估流程时执行只读检查。
 ---
 
