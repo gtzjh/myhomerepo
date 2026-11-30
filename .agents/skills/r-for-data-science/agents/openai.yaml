@@ -1,7 +1,0 @@
-interface:
-  display_name: "R for Data Science"
-  short_description: "Implement R code with targeted R4DS guidance"
-  default_prompt: "Use $r-for-data-science to write or modify R code, follow repository conventions, and verify the changes."
-
-policy:
-  allow_implicit_invocation: true

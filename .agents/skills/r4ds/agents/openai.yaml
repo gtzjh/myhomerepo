@@ -1,0 +1,7 @@
+interface:
+  display_name: "r4ds"
+  short_description: "按任务选读 R4DS 中文笔记与示例，编写、修改和验证项目 R 代码"
+  default_prompt: "使用 $r4ds 按项目约定修改 R 代码，并运行相应的检查与测试。"
+
+policy:
+  allow_implicit_invocation: true

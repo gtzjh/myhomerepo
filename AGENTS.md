@@ -48,7 +48,7 @@
 ## 代码开发
 
 - 编写或修改 Python 代码时，读取 [Python 规则](.agents/rules/python.md)。
-- 仅在编写或修改 R 代码时启用 [R 数据科学技能](.agents/skills/r-for-data-science/SKILL.md)，包括 R Markdown、Quarto 和 R 包中的 R 代码。
+- 仅在编写或修改 R 代码时启用 [R 数据科学技能](.agents/skills/r4ds/SKILL.md)，包括 R Markdown、Quarto 和 R 包中的 R 代码。
 
 每次新增或修改 Python 或 R 文件后，负责修改的 Agent 应立即从仓库根目录主动检查本次改动的所有 Python 和 R 文件，无需等待暂存或提交。运行前，确保当前环境可调用 pre-commit 及对应钩子所需的工具，并已按项目配置准备好相关依赖。
 
