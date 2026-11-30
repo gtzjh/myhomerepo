@@ -18,9 +18,7 @@
 
 ## 工作区隔离
 
-- Git 主工作区以 `git worktree list --porcelain` 的第一个 worktree 为准，当前 worktree 根目录以 `git rev-parse --show-toplevel` 为准
-- 开新的branch，要为它创建独立worktree，新 worktree 放在主工作区根目录的 `.worktrees/`
-- 确保主工作区根目录的 `.gitignore` 中有独立一行 `/.worktrees/`
+- 新建分支时，使用 [git-worktree](.agents/skills/git-worktree/SKILL.md) 技能在主工作区根目录的 `.worktrees/` 下创建独立 worktree。
 
 
 ## 版本控制
