@@ -7,6 +7,7 @@ description: >
   because the user invokes ARS or requests literature retrieval. Overlay the
   installed ARS deep-research literature stages in lit-review,
   three-way-scan, full, and systematic-review modes.
+disable-model-invocation: true
 ---
 
 # Journal Filter

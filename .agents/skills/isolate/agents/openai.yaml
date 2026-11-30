@@ -1,0 +1,7 @@
+interface:
+  display_name: "Isolate"
+  short_description: "Name task branches and prepare isolated Git worktrees"
+  default_prompt: "Use $isolate to prepare a task worktree in the project's .worktrees/ directory and verify its branch, path, and base commit."
+
+policy:
+  allow_implicit_invocation: true

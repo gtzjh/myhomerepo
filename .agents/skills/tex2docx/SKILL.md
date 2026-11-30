@@ -1,6 +1,7 @@
 ---
 name: tex2docx
 description: 使用 Pandoc 和指定模板将 .tex 转换为可编辑的 .docx 文档
+disable-model-invocation: true
 ---
 
 # 将 TeX 转换为 Word

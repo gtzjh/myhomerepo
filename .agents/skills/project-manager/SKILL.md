@@ -1,6 +1,7 @@
 ---
 name: project-manager
 description: 为项目初始化、更新或补充共享配置。与用户确认语言和可选的 pre-commit 配置，核对项目规则，预览影响后应用确认的文件改动。
+disable-model-invocation: true
 ---
 
 # 初始化或更新项目配置

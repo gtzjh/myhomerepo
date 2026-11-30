@@ -18,7 +18,7 @@
 
 ## 工作区隔离
 
-- 新建分支时，使用 [git-worktree](.agents/skills/git-worktree/SKILL.md) 技能在主工作区根目录的 `.worktrees/` 下创建独立 worktree。
+- 新建分支时，使用 [isolate](.agents/skills/isolate/SKILL.md) 技能在主工作区根目录的 `.worktrees/` 下创建独立 worktree。
 
 
 ## 版本控制
