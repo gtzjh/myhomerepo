@@ -1,5 +1,0 @@
-[include]
-    path = skills-hooks.gitconfig
-
-[hook "link-skills"]
-    command = "powershell.exe -NoProfile -NonInteractive -ExecutionPolicy RemoteSigned -File \"$(git rev-parse --path-format=absolute --git-common-dir)/../scripts/link-skills.ps1\""

@@ -1,7 +1,0 @@
-# Keep user-level links anchored to the main checkout when using worktrees.
-[hook "link-skills"]
-    command = "\"$(git rev-parse --path-format=absolute --git-common-dir)/../scripts/link-skills.sh\""
-    event = post-commit
-    event = pre-push
-    event = post-merge
-    event = post-rewrite
