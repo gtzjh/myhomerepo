@@ -10,4 +10,16 @@
 npx skills add ./.agents/skills -g --skill "*" -y
 ```
 
-从仓库删除整个技能后，再次分发仍会保留已安装的版本。运行 `npx skills remove 技能名 -g`，将“技能名”换成实际名称，确认后即可移除已分发的副本和链接。
+## 删除技能
+
+先删除项目内的技能：
+
+```shell
+npx skills remove <skill name>
+```
+
+再删除已分发的安装：
+
+```shell
+npx skills remove <skill name> -g
+```
