@@ -1,0 +1,6 @@
+interface:
+  display_name: "Read paper"
+  short_description: "在对话中输出简要中文文献笔记，由解读与审查子 Agent 交叉核对。"
+  default_prompt: "使用 $read-paper 按技能流程简要解读这篇文章，默认只在对话中输出中文 Markdown 文献笔记。"
+policy:
+  allow_implicit_invocation: false
