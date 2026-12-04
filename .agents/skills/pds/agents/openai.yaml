@@ -1,0 +1,7 @@
+interface:
+  display_name: "pds"
+  short_description: "按规定编写、修改和验证项目 Python 代码"
+  default_prompt: "使用 $pds 按项目约定修改 Python 代码，并运行相应的检查与测试。"
+
+policy:
+  allow_implicit_invocation: true

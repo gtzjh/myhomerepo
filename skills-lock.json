@@ -21,6 +21,14 @@
       "source": "mattpocock/skills",
       "sourceType": "github"
     },
+    "ggplot2": {
+      "commit": "99ac264e893419a8ea8202bd1c70fa3b456d44b0",
+      "computedHash": "d9370a22d8bc8c62c7ca6d77cc3cba8cdea7960d9bdc76a1a45c988b08fe8491",
+      "ref": "v3.1.0",
+      "skillPath": ".claude/skills/ggplot2/SKILL.md",
+      "source": "DAAF-Contribution-Community/daaf",
+      "sourceType": "github"
+    },
     "grill-with-docs": {
       "commit": "255351f0a1d3a3a1b6fcf87200c1110f5e8c5777",
       "computedHash": "02e258f41d210f9b2e7cce9faf62b3c59e8fcebe5d2736369c3cd07d471324f8",
@@ -42,6 +50,13 @@
       "source": "mattpocock/skills",
       "sourceType": "github"
     },
+    "in-your-own-words": {
+      "commit": "c3fd8951cf011a176f0885005688110bc66e4f8d",
+      "computedHash": "017efd169f3531506fe94b9d867ebfe7ffbca3674f1e380cb45e09155064b7da",
+      "skillPath": "skills/in-your-own-words/SKILL.md",
+      "source": "backnotprop/pstack",
+      "sourceType": "github"
+    },
     "nature-ref-verifier": {
       "commit": "efcd39d975ef7db817c9513e91ea83f6556739eb",
       "computedHash": "4503ebe94c7b22b13322567ef9711904a5b6cf5485e9818fd0cfc64beaf9d28b",
@@ -58,6 +73,22 @@
       "source": "Yuan1z0825/nature-skills",
       "sourceType": "github"
     },
+    "plm": {
+      "commit": "99ac264e893419a8ea8202bd1c70fa3b456d44b0",
+      "computedHash": "24de6934691a20ccc0de10ba0e6f47aec94b6722255cc00e4cad0902f2d67cf7",
+      "ref": "v3.1.0",
+      "skillPath": ".claude/skills/plm/SKILL.md",
+      "source": "DAAF-Contribution-Community/daaf",
+      "sourceType": "github"
+    },
+    "r-stats": {
+      "commit": "99ac264e893419a8ea8202bd1c70fa3b456d44b0",
+      "computedHash": "6b142564dc7203d87e69b52cfde1a5398e2305193a1e6ccbf48ac0c12aaafcd4",
+      "ref": "v3.1.0",
+      "skillPath": ".claude/skills/r-stats/SKILL.md",
+      "source": "DAAF-Contribution-Community/daaf",
+      "sourceType": "github"
+    },
     "reframe": {
       "commit": "c3fd8951cf011a176f0885005688110bc66e4f8d",
       "computedHash": "0279e43151b01cba78028639d9333d82c6f84c19ae211c2e80076f87f493516c",
@@ -72,11 +103,35 @@
       "source": "mattpocock/skills",
       "sourceType": "github"
     },
+    "sf-terra": {
+      "commit": "99ac264e893419a8ea8202bd1c70fa3b456d44b0",
+      "computedHash": "de3b1486b1357d1ca42fd25eaa9854bffa34008d7030275769d298b17fbc0e7d",
+      "ref": "v3.1.0",
+      "skillPath": ".claude/skills/sf-terra/SKILL.md",
+      "source": "DAAF-Contribution-Community/daaf",
+      "sourceType": "github"
+    },
     "sharpen": {
       "commit": "c3fd8951cf011a176f0885005688110bc66e4f8d",
       "computedHash": "242229b951432870ae909a52dabefd5114573f33ff6dd027b3aae632a8594969",
       "skillPath": "skills/sharpen/SKILL.md",
       "source": "backnotprop/pstack",
+      "sourceType": "github"
+    },
+    "survey-r": {
+      "commit": "99ac264e893419a8ea8202bd1c70fa3b456d44b0",
+      "computedHash": "bc6c9339df6dcd3f6441b0618b0498187b997c3a6697322c7ef32436c14959ba",
+      "ref": "v3.1.0",
+      "skillPath": ".claude/skills/survey-r/SKILL.md",
+      "source": "DAAF-Contribution-Community/daaf",
+      "sourceType": "github"
+    },
+    "synthetic-data-workflow": {
+      "commit": "99ac264e893419a8ea8202bd1c70fa3b456d44b0",
+      "computedHash": "d5279da2056c716a7be1878adb948de95139aae72858745a34104ce6543a65d2",
+      "ref": "v3.1.0",
+      "skillPath": ".claude/skills/synthetic-data-workflow/SKILL.md",
+      "source": "DAAF-Contribution-Community/daaf",
       "sourceType": "github"
     },
     "tdd": {

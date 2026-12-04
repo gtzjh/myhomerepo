@@ -1,0 +1,6 @@
+interface:
+  display_name: "Writing"
+  short_description: "Draft and edit academic papers using personal writing rules"
+  default_prompt: "使用 $writing，按个人写作规则处理我指定的论文或审稿回复内容。"
+policy:
+  allow_implicit_invocation: false

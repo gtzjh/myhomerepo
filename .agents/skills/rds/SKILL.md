@@ -21,3 +21,16 @@ description: 编写或修改 R 脚本或 R 包中的 R 代码时使用
 ## 验收
 
 对本次新增或修改的 R 文件，在配置了仓库钩子的项目根目录运行 `pre-commit run --files path/to/changed.R`，实际传入本次改动的全部 R 文件，核对 Air、Jarl、lintr 的结果，修正后对全部改动文件重查。静态检查通过后，从实际入口运行相关脚本、现有测试或包检查。汇报参考资料支持的选择、验证命令、结果和仍待核实的条件。
+
+
+## 调用对应的R包，按照以下规则触发对应的skill
+
+- `$r-stats`：`stats` 的建模、检验、时序分析，以及 `sandwich`、`lmtest`、`car`、`broom`。
+- `$plm`：使用 `plm`、`lme4`、`estimatr` 进行面板建模、混合效应建模或稳健估计。
+- `$ggplot2`：使用 `ggplot2`、`patchwork`、`ggrepel`、`ggdist` 绘图。
+- `$sf-terra`：使用 `sf`、`terra` 处理空间数据。
+
+可同时启用多项技能。包仅被默认加载或作为间接依赖时不触发。项目规则优先，不直接照搬 DAAF 的环境、目录和流程配置。
+
+涉及数据处理代码测试时，调用 `$synthetic-data-workflow`，以构建或检查开发、测试用合成数据
+
