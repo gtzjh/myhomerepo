@@ -8,12 +8,12 @@ The argument tries to establish or rule out a causal explanation.
 
 ## Drafting rules
 
-- State the hypothesis explicitly and locatably. Do not bury it in the third paragraph of the Introduction.
-- State up front what observations would refute the hypothesis. This earns trust later.
-- Distinguish "supporting" evidence from "consistent but non-discriminating" evidence. Many drafts conflate them.
-- In Discussion, address rival explanations **before** generalizing. Skipping this is the most common rejection point for hypothesis papers.
+- State the hypothesis explicitly in the Introduction.
+- State up front what observations would refute the hypothesis.
+- Distinguish "supporting" evidence from "consistent but non-discriminating" evidence.
+- In Discussion, address rival explanations before generalizing.
 - Hedging must match causal strength. Correlational evidence cannot ground mechanism verbs (`drives`, `causes`).
 
 ## Results vs Discussion
 
-Keep Results to direct observations and tests. All causal interpretation goes in Discussion. Reviewers will check this split aggressively.
+Keep Results to direct observations and tests. All causal interpretation goes in Discussion.

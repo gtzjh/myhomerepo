@@ -1,22 +1,21 @@
 # Section: Introduction (writing)
 
-## Default funnel
+## Default structure
 
 `important problem -> specific phenomenon or difficulty -> what prior work establishes -> exact unresolved gap -> research question or hypothesis -> present study`
 
-For a broad-audience `Nature` summary paragraph, strengthen this into (See `references/nature-summary-paragraph.md`.):
-
-`broad field -> sharper background -> exact problem -> here we show -> what the result changes -> broader context / outlook`
+For a `Nature` summary paragraph, use `references/nature-summary-paragraph.md`.
 
 ## Paragraph jobs (typical 4-paragraph intro)
 
-1. Establish the field stake. Make it land for a non-specialist if the target is broad (Nature, Science).
+1. Explain why the problem matters to the target audience, including
+   non-specialists for broad-audience journals.
 2. Narrow quickly to the specific phenomenon, tension, or bottleneck.
 3. Summarize what prior work has and has not resolved. Synthesize, do not list.
 4. State the exact unknown and research question, then explain how this paper
    addresses it. Preview the study route, not the Results in detail.
 
-## Pipeline variants — pick one based on the material
+## Pipeline variants
 
 For method-heavy papers, the introduction often follows a different pattern. Common variants from curated examples (open `references/introduction.md` and `references/examples/introduction-examples.md` for full versions):
 
@@ -28,7 +27,7 @@ For method-heavy papers, the introduction often follows a different pattern. Com
 - **technical-challenge** (1-3 variants) — frame around the technical bottleneck, then the move
 - **pipeline-version** (1-4 variants) — for module/pipeline papers, frame contribution as one or several modules
 
-Tell the user which variant you picked and why.
+Explain the choice when structural notes are needed under `static/core/output-format.md`.
 
 ## Drafting rules
 

@@ -1,26 +1,12 @@
 # Section: Abstract
 
-The abstract is the manuscript's shortest evidence chain, not a compressed
-Introduction:
+For abstract-level editing, connect the problem, study design, main finding,
+decisive support, and bounded implication. Follow the target journal's required
+structure when one applies.
 
-`precise problem/gap -> answer-enabling design -> main discovery -> decisive support/boundary -> implication`
-
-It should answer:
-
-1. What question was addressed?
-2. How was it addressed?
-3. What was found?
-4. Why should anyone care?
-
-Some journals require a strict abstract format. Follow the journal if it conflicts with the generic pattern. (See the loaded `journal/*.md` fragment for journal-specific constraints.)
-
-## Polishing priorities
-
-- Cut sentences that summarize background that the title already implies.
-- Make the gap and the contribution one short, locatable sentence each.
-- Organize the abstract around one main claim and at most one or two decisive
-  supporting claims or boundaries; do not inventory every Results subsection.
-- Keep method detail only when it explains why the question is answerable.
-- Keep a number only when it defines, supports, or materially bounds the main
-  discovery; numeric reporting is not mandatory by itself.
-- The last sentence should state significance, not repeat the result.
+- Remove background already clear from the title.
+- Keep method detail that explains how the question was answered.
+- Organize around the main finding and its necessary support or boundaries;
+  avoid listing every analysis.
+- Retain numbers that define, support, or materially bound the finding.
+- State the implication without exceeding the evidence or repeating the result.

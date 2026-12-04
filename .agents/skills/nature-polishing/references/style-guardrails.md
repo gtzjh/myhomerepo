@@ -1,94 +1,43 @@
-# Style Guardrails
+# Style and mechanics
 
-Use this file for mechanical and stylistic checks after the main rewrite. This file should refine prose and correctness, not override the main writing strategy in `SKILL.md`.
+Use for a requested style audit or an unresolved grammar, register, or notation
+problem. Apply the core meaning-preservation rules throughout.
 
-## Academic style
+## Grammar and register
 
-- prefer cautious, precise prose over conversational confidence
-- avoid contractions
-- avoid rhetorical questions in polished manuscript prose
-- define abbreviations on first use
-- use British spelling by default if the target is Nature-style prose
-- keep figure legends concise; if aiming for Nature style, `<= 300` words is a good upper bound
-- if aiming for Nature style, keep titles at `<= 75` characters including spaces
+- Define abbreviations on first use in the relevant document context.
+- Preserve established spelling conventions; use the target journal's choice
+  when specified. Do not mix British and American forms during local edits.
+- Use active voice when the actor matters. Passive voice is useful when the
+  procedure or object is the focus.
+- Check singular count nouns, definite reference, and generic plurals.
+  For a general process, `The hypoxia induces ...` becomes
+  `Hypoxia induces ...`; the definite article may be correct for a specified
+  hypoxic condition.
+- Repair comma splices and dependent clauses left without a main clause,
+  including fragments beginning with `although` or `whereas`.
 
-## Articles
+## Numbers and notation
 
-Common checks:
+Use numerals for measurements and the relevant unit convention, such as
+`25 cm` and `3.2 s`. Preserve values, precision, units, statistical notation,
+and range endpoints. Follow the manuscript's notation and applicable writing
+rules for ranges and punctuation.
 
-- first mention of a singular count noun: `a` or `an`
-- later mention of the same item: `the`
-- generic plural: usually no article
-- unique entity: often `the`
-- abstract nouns used generally: often no article
+Journal limits for titles, legends, and other elements belong to the journal
+guidance, not a generic style checklist. Verify the applicable requirements
+when the user requests compliance.
 
-Typical repair:
+## Claim wording
 
-- bad: `The hypoxia induces ...`
-- better: `Hypoxia induces ...`
+Inspect `prove`, `conclusively`, `unprecedented`, `best`, `superior`, and `first`
+in context. These words are review cues, not an automatic replacement list.
+A proven mathematical result, a supported comparison, and an untested
+interpretation need different wording.
 
-## Numbers and units
-
-- use numerals for measurements
-- leave a space between the value and the unit: `25 cm`, `3.2 s`
-- keep statistical symbols and mathematical notation consistent
-- use en dashes for ranges where appropriate
-
-Do not rewrite numbers into words unless the surrounding house style demands it.
-
-## Academic register
-
-- avoid spoken fillers and weak evaluative language
-- use `we` only when it suits the discipline and document type
-- keep nominalisation useful, not excessive
-- keep the prose impersonal where appropriate, but do not force lifelessness
-
-## Sentence and paragraph checks
-
-- each sentence should express one main proposition
-- dependent clauses must stay attached to a main clause
-- do not join two independent clauses with only a comma
-- each paragraph needs a controlling idea and supporting material
-- avoid common structure errors such as sentence fragments introduced by `although` or `whereas`
-
-## Overclaim checklist
-
-Flag and soften:
-
-- `prove`
-- `conclusively`
-- `unprecedented`
-- `best`
-- `superior`
-- `first`
-
-Safer replacements:
-
-- `show`
-- `suggest`
-- `to our knowledge`
-- `among the strongest`
-- `in this cohort`
-
-## Integrity rules
-
-- do not invent references
-- do not alter quantitative values unless correcting an obvious typo requested by the user
-- do not upgrade association to causation
-- do not imply broader generalisability than the study supports
-
-## AI boundary
-
-Use AI for language control, not for scientific fabrication.
-
-Allowed:
-
-- grammar and clarity
-- restructuring and hedging
-- translation with terminology checking
-
-Not allowed:
-
-- fabricated citations or datasets
-- invented mechanisms presented as fact
-- unsupported claims of novelty
+Retain the distinction between `show`, `suggest`, `may`, `could`, and other
+evidence or uncertainty terms. Neither stronger nor weaker wording is a
+neutral style edit. When wording conflicts with the evidence, identify the
+conflict and propose the supported formulation without silently changing the
+scientific claim. `To our knowledge` does not establish priority, and
+`among the strongest` still needs a defined comparison.

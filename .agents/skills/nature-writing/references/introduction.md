@@ -1,421 +1,205 @@
-# Introduction Writing Guide
+# Introduction writing guide
 
 ## Contents
 
-- [Goal](#goal)
-- [Introduction Logic Map](#introduction-logic-map)
-- [How to Think About Introduction: Backward First, Then Forward](#how-to-think-about-introduction-backward-first-then-forward)
-- [Section Skeleton](#section-skeleton)
-- [Part A: Introduce Task and Application](#part-a-introduce-task-and-application)
-- [Part B: Introduce Technical Challenge for Previous Methods (Very Important)](#part-b-introduce-technical-challenge-for-previous-methods-very-important)
-- [Part C: Introduce Our Pipeline for Solving the Challenge](#part-c-introduce-our-pipeline-for-solving-the-challenge)
-- [Example Bank](#example-bank)
-- [Quick Quality Checklist](#quick-quality-checklist)
+- [Plan from the contribution](#plan-from-the-contribution)
+- [Part A: Task and application](#part-a-task-and-application)
+- [Part B: Technical challenge](#part-b-technical-challenge)
+- [Part C: Contribution and design](#part-c-contribution-and-design)
+- [Quality check](#quality-check)
 
+## Plan from the contribution
 
-## Goal
+Before choosing a structure, identify:
 
-Write a strong introduction in three steps:
+1. The technical problem, why it remains unresolved, and the metrics that define
+   the intended improvement.
+2. The contribution, such as a new task, metric, technical problem, or method.
+3. Why the approach addresses the problem and what evidence supports its
+   advantage or insight.
+4. Which prior methods explain the remaining challenge. For an existing task,
+   identify the comparison that establishes the contribution's benefit.
 
-1. Think through the introduction logic.
-2. Apply a suitable template below.
-3. Revise the introduction repeatedly.
+Write the introduction in reader order: define the task and its applications,
+explain the unresolved challenge through relevant prior work, then present the
+contribution, its design rationale, and a brief account of supporting experiments.
+Choose the variants below to fit the supplied material.
 
-## Introduction Logic Map
+## Part A: Task and application
 
-```mermaid
-graph LR
-  L1[What task are we solving]
-  L2[Which metrics should this task improve]
-  L3[SOTA methods fail to meet target metrics]
-  L4[Root technical issue behind this failure]
-  L5[Our technical solution and method pipeline]
-  L6[Why the solution works]
-  L7[Additional technical contributions]
+### Version 1: Define an unfamiliar task
 
-  R1[Part 1 Task applications and target metrics]
-  R2[Part 2 SOTA methods failure and root issue]
-  R3[Part 3 Proposed solution and why it works]
-  R4[Part 4 Additional contributions and impact]
-  R5[Part 5 Experiments]
+Use when the task is unfamiliar to the target readers.
 
-  L1 --> L2
-  L2 --> L3
-  L3 --> L4
-  L4 --> L5
-  L5 --> L6
-  L6 --> L7
+1. Define what output the task estimates or reconstructs from what input.
+2. Explain the objective or scope if needed.
+3. Give representative applications.
 
-  R1 --> R2
-  R2 --> R3
-  R3 --> R4
-  R4 --> R5
+Possible opening: `The task estimates [output] from [input] for applications such
+as [examples].`
 
-  L1 --> R1
-  L2 --> R1
-  L3 --> R2
-  L4 --> R2
-  L5 --> R3
-  L6 --> R3
-  L7 --> R4
-```
+Example: [Task before application](examples/introduction/version-1-task-then-application.md).
 
-## How to Think About Introduction: Backward First, Then Forward
+### Version 2: Start with the application
 
-### Backward reasoning (answer these first)
+Use when readers already know the task. Explain its application value, then
+state a relevant requirement, such as accuracy, efficiency, or robustness, if
+that requirement motivates the work.
 
-1. What technical problem do we solve, and why is there no well-established solution? (important)
-2. What are the contributions of our pipeline (e.g., a new valuable task, a new valuable metric, a new technical problem, or a new technique)?
-3. What are the benefits of our contributions, why can they solve this technical challenge, and what new insight do they bring? (important)
-4. How do we use prior methods to lead readers to our solved challenge and our new insight?
+Possible opening: `[Task] is used in [applications], where [requirement] matters
+because [reason].`
 
-### Forward story (write in this order)
+Example: [Application first](examples/introduction/version-2-application-first.md).
 
-1. Introduce the paper's task.
-2. Use prior methods to lead to the technical challenge we solve.
-3. Present xx contributions to solve this technical challenge.
-4. Explain technical advantages of our contributions and explicitly express our new insight. (important)
+### Version 3: Define a new setting within a familiar task
 
-## Section Skeleton
+1. Introduce the general task and its value.
+2. Specify the setting studied here.
+3. Define the setting's input, output, and scope.
 
-```latex
-\section{Introduction}
-% Task and application
-% Technical challenge for previous methods (discuss around the technical challenge that we solved. A technical challenge includes both limitation and technical reason)
-% Introduce our pipeline for solving the challenge
-% Experiment
-% Contributions
-```
+Possible opening: `[General task] supports [applications]. Here we address
+[specific setting], in which [input] is used to estimate [output].`
 
-## Part A: Introduce Task and Application
+Example: [General task to specific setting](examples/introduction/version-3-general-to-specific-setting.md).
 
-### Version 1
+### Version 4: State the challenge in the opening
 
-`Version 1: If the task is relatively niche, introduce the task first, then introduce applications.`
+Use when the task is familiar and the technical challenge can be explained in
+the first paragraph.
 
-Writing structure:
+1. State the application value.
+2. Explain how representative prior methods work.
+3. Identify a failure case or unmet requirement and its technical cause.
+4. In later paragraphs, explain what other methods resolve and what remains.
 
-1. Define the task in one clear sentence (`what output` from `what input`).
-2. Briefly explain the task objective or scope (optional).
-3. Introduce application value with 2-3 representative scenarios.
+Possible sentences: `Given [input], previous methods [process]. They fail under
+[condition] because [technical reason].`
 
-Sentence skeleton:
+This version introduces the challenge before the detailed prior-work comparison.
+Versions 1 to 3 can establish it after readers understand the task and setting.
 
-1. `[xxx task] targets at recovering/reconstructing/estimating [xxx output] from [xxx input].`
-2. `[xxx task] has a variety of applications such as [xxx], [xxx], and [xxx].`
+Example: [Challenge in the opening](examples/introduction/version-4-open-with-challenge.md).
 
-Local cite:
+## Part B: Technical challenge
 
-1. `references/examples/introduction/version-1-task-then-application.md`
+Describe the challenge the method actually addresses. For existing tasks, explain
+why relevant earlier and recent methods were developed and what they leave
+unresolved. For a new task, define its challenges directly.
 
-### Version 2
+Use representative prior methods to establish the technical limitation. Avoid
+building the novelty argument around an oversimplified alternative.
 
-`Version 2: If the task is already familiar to most readers, introduce applications directly.`
+### Version 1: Existing task and methods
 
-Writing structure:
+1. State the general challenge.
+2. Summarize traditional methods and their limitations.
+3. Explain the relevant recent approaches and the technical causes of their
+   remaining limitations.
+4. End with the specific challenge addressed by the present method.
 
-1. Skip formal task definition.
-2. Open with application importance in one concise sentence.
-3. Optionally append target requirement (e.g., accuracy/efficiency/robustness).
+Possible sentences: `Traditional methods [approach], but [limitation]. Recent
+methods [change], yet [remaining limitation] because [technical reason].`
 
-Sentence skeleton:
+Example: [Existing task](examples/introduction/technical-challenge-version-1-existing-task.md).
 
-1. `[xxx task] has a variety of applications such as [xxx], [xxx], and [xxx].`
+### Version 2: Insight supported by traditional methods
 
-Local cite:
+Use when the contribution's insight has a precedent in traditional methods.
 
-1. `references/examples/introduction/version-2-application-first.md`
+1. State the limitation of current methods.
+2. Explain the earlier approach that contains the relevant insight.
+3. Identify why that approach remains insufficient.
+4. Explain the unresolved technical issue in current methods and how it
+   motivates the present approach.
 
-### Version 3
+Possible sentences: `[Insight] has been explored in [earlier work]. That
+approach [limitation], while current methods still [unresolved issue].`
 
-`Version 3: Introduce applications of the general task first, then introduce the specific task setting. (Personally recommended when the setting is relatively new.)`
+Example: [Traditional insight and current limitations](examples/introduction/technical-challenge-version-2-existing-task-insight-backed-by-traditional.md).
 
-Writing structure:
+### Version 3: New task without direct prior methods
 
-1. Start from the general task and why it matters.
-2. Narrow down to the specific setting of this paper.
-3. Clarify exact input/output and boundary of the setting.
+1. State the goal.
+2. Separate the independent challenges.
+3. For each challenge, describe an observable limitation and its technical cause.
+4. Explain which aspects the proposed approach addresses.
 
-Sentence skeleton:
+Use as many challenge points as the material supports. An enumeration can use
+`First`, `Second`, and `Finally` when it makes the distinctions easier to follow.
 
-1. `[general task] has a variety of applications such as [xxx], [xxx], and [xxx].`
-2. `This paper focuses on the specific setting of recovering/reconstructing/estimating [xxx output] from [xxx input].`
+Example: [New task](examples/introduction/technical-challenge-version-3-novel-task.md).
 
-Local cite:
+## Part C: Contribution and design
 
-1. `references/examples/introduction/version-3-general-to-specific-setting.md`
+Choose the structure that matches the contribution. Explain the concrete design
+and its supported benefits so readers can connect it to the preceding challenge.
 
-### Version 4
+### Version 1: One contribution with several advantages
 
-`Version 4: If the task is familiar, introduce applications directly and expose the target technical challenge in the opening paragraph via previous methods (failure cases / target metric improvements).`
+1. Introduce the central framework or representation for the task.
+2. Refer to a preview figure that explains the basic idea.
+3. State the contribution in one sentence.
+4. Explain the concrete design steps.
+5. Describe the advantages relative to relevant alternatives.
 
-Writing structure:
+Possible sentence forms:
 
-1. Start with task/application importance.
-2. Immediately summarize how representative previous methods work.
-3. Immediately expose the unresolved failure case + technical reason.
-4. Use this opening as a bridge to the later prior-work paragraphs.
+- `We propose [framework or representation] for [task].`
+- `Figure [number] illustrates [design].`
+- `Specifically, [design steps].`
+- `Compared with [alternative], [supported advantage].`
 
-Opening-paragraph skeleton:
+Example: [One contribution, several advantages](examples/introduction/pipeline-version-1-one-contribution-multi-advantages.md).
 
-1. `[Task/application importance sentence].`
-2. `Given input ..., previous methods usually ...`
-3. `Although they work in many cases, they fail at ... because ...`
+### Version 2: Two contributions addressing distinct problems
 
-Expert note:
+1. Introduce the framework and refer to its preview figure.
+2. Explain the first contribution and its advantage.
+3. Identify the problem that remains.
+4. Explain how the second contribution addresses that problem.
 
-1. It is often good if the first paragraph already states what problem you want to solve, instead of requiring several paragraphs of prior work before the challenge appears.
-2. This style needs the right conditions and is less common.
-3. Typical Version 4 flow: Part 1 (task + application and directly expose challenge via previous methods 1) -> Part 2 (previous methods 2 try to solve it but still fail) -> Part 3 (our method).
-4. More common general flow: Part 1 (task + application) -> Part 2 (previous methods 1 + limitation) -> Part 3 (previous methods 2 + limitation; here the target challenge emerges) -> Part 4 (our method).
+Possible transition: `[First contribution] addresses [problem]. A remaining
+challenge is [second problem], which motivates [second contribution].`
 
-Local cite:
+Example: [Two contributions](examples/introduction/pipeline-version-2-two-contributions.md).
 
-1. `references/examples/introduction/version-4-open-with-challenge.md`
+### Version 3: A new module in an existing pipeline
 
-## Part B: Introduce Technical Challenge for Previous Methods (Very Important)
+1. Describe the existing pipeline.
+2. Identify the new module.
+3. State the observation that motivates its design.
+4. Explain the module's mechanism.
+5. Compare it with alternatives using supported advantages.
 
-Purpose:
+Possible sentences: `We observe [finding]. This motivates [module design],
+which [mechanism]. Compared with [alternative], [supported advantage].`
 
-1. Discuss around the exact technical challenge we solved.
-2. Build reader curiosity about how to solve this challenge.
-3. Make motivation/benefit of our method clear.
+Example: [New module](examples/introduction/pipeline-version-3-new-module-on-existing-pipeline.md).
 
-Key logic before writing (faithful translation):
+### Version 4: An observation motivates the contribution
 
-1. First make clear the logic for "leading to the technical challenge we solved".
-2. For existing tasks: identify which recent methods have this challenge, why those methods exist, and optionally what earlier challenge they were trying to solve.
-3. For novel tasks: at minimum, define the technical challenge solved by our pipeline.
+1. State the contribution.
+2. Explain the observation that motivated it.
+3. Describe the design.
+4. Explain the technical advantage and measured gain.
 
-Important warning :
+Possible sentences: `We introduce [contribution]. The design follows the
+observation that [finding]. It [mechanism], with [measured benefit].`
 
-1. Do not first present a naive solution and then describe our improvement over it.
-2. That writing makes the work look like a low-score incremental patch.
-3. Even if the work is actually incremental, do not write it this way.
-4. Why: this writing style can erase reader curiosity and make the idea look straightforward only because the writing hand-holds the reader.
+Example: [Observation-driven contribution](examples/introduction/pipeline-version-4-observation-driven.md).
 
-### Technical-Challenge Version 1 (existing task, with existing methods)
+### Avoid abstract novelty claims without a design
 
-`Version 1: For existing tasks, discuss the challenge chain from general challenge -> traditional methods -> recent methods -> remaining challenge that we solve.`
+Explain the concrete design even when the method is simple. New names and
+abstract insights alone do not explain what the method does or why it works.
 
-Writing structure:
+Example to diagnose: [Abstract-only contribution](examples/introduction/pipeline-not-recommended-abstract-only.md).
 
-1. Start with a general challenge statement for this task.
-2. Briefly summarize traditional methods and their limitation.
-3. Briefly summarize recent methods (1) and their limitation with technical reason.
-4. Briefly summarize recent methods (2) and their limitation with technical reason.
-5. Ensure the final limitation is exactly the challenge your method solves.
+## Quality check
 
-Sentence skeleton:
+- Does each paragraph develop one main point, with an opening that identifies it?
+- Are the technical challenge, its cause, and the proposed solution explicit?
+- Do the experiments support the introduction's claims?
+- Are terms consistent throughout the section?
 
-1. `This problem is particularly challenging due to ...`
-2. `To overcome these challenges, traditional methods ... However, they ...`
-3. `Recently, ... methods ... However, they ... because ...`
-4. `To overcome this challenge, ... methods ... However, they ... because ...`
-
-Local cite:
-
-1. `references/examples/introduction/technical-challenge-version-1-existing-task.md`
-
-### Technical-Challenge Version 2 (existing task + our insight seen in traditional methods)
-
-`Version 2: For existing tasks, when our insight has historical roots in traditional methods, use that line as conceptual backing and then show why new methods still fail.`
-
-Writing structure:
-
-1. Start from mainstream methods and state their limitation.
-2. Introduce a classical/traditional line that already contains insight similar to yours.
-3. Explain why that classical line is still insufficient.
-4. Return to modern methods and show the unresolved technical reason.
-5. Bridge to your method naturally.
-
-Sentence skeleton:
-
-1. `Traditional/recent methods ... However, they ... because ...`
-2. `To overcome this problem, a typical approach is [insight], which has long been explored ...`
-3. `However, these methods still ... because ...`
-4. `To overcome this challenge, newer methods ... However, they ... because ...`
-
-Local cite:
-
-1. `references/examples/introduction/technical-challenge-version-2-existing-task-insight-backed-by-traditional.md`
-
-### Technical-Challenge Version 3 (novel task, no direct methods)
-
-`Version 3: For novel tasks without direct prior methods, define the challenge directly and decompose it into several concrete challenge points.`
-
-Writing structure:
-
-1. State the goal and explain that the problem is challenging for N reasons.
-2. Use `First/Second/Finally` to separate independent challenge points.
-3. For each point, state the observable limitation and the technical reason.
-4. End with a transition to your pipeline.
-
-Sentence skeleton:
-
-1. `In this work, our goal is to ... This problem is challenging for three reasons.`
-2. `First, ...`
-3. `Second, ...`
-4. `Finally, ...`
-
-Local cite:
-
-1. `references/examples/introduction/technical-challenge-version-3-novel-task.md`
-
-## Part C: Introduce Our Pipeline for Solving the Challenge
-
-Key questions before writing:
-
-### For existing tasks
-
-1. What technical challenge does our pipeline solve?
-2. What is our technical contribution?
-3. Why can our method work in essence?
-4. What benefits does our method have over previous methods?
-
-### For novel tasks
-
-1. What technical challenge does our pipeline solve?
-2. What is our technical contribution?
-3. Why can our method work in essence?
-
-### Pipeline Version 1
-
-`Version 1: One contribution with multiple advantages, and one teaser figure to present the basic idea.`
-
-Writing structure:
-
-1. Introduce one core framework/representation for the target task.
-2. Point to teaser figure for the basic idea.
-3. State key novelty in one sentence.
-4. Explain concrete implementation steps (`Specifically, ...`).
-5. State multiple advantages (`In contrast ...`, `Another advantage ...`).
-
-Sentence skeleton:
-
-1. `In this paper, we propose a novel framework/representation, named ..., for ...`
-2. `The basic idea is illustrated in Figure ...`
-3. `Our innovation is in ...`
-4. `Specifically, ...`
-5. `In contrast to previous methods, ...`
-6. `Another advantage of the proposed method is that ...`
-
-Local cite:
-
-1. `references/examples/introduction/pipeline-version-1-one-contribution-multi-advantages.md`
-
-### Pipeline Version 2
-
-`Version 2: Two contributions, and one teaser figure to present the basic idea.`
-
-Writing structure:
-
-1. Introduce framework and key novelty sentence.
-2. Point to teaser figure.
-3. Explain contribution 1 and its advantage.
-4. Introduce a remaining challenge.
-5. Explain contribution 2 as the response to that challenge.
-
-Sentence skeleton:
-
-1. `In this paper, we propose ...`
-2. `Our innovation is in ...`
-3. `The basic idea is illustrated in Figure ...`
-4. `Specifically, ...` (contribution 1)
-5. `In contrast to previous methods, ...`
-6. `However, ...` (remaining challenge)
-7. `Specifically, ...` (contribution 2)
-
-Local cite:
-
-1. `references/examples/introduction/pipeline-version-2-two-contributions.md`
-
-### Pipeline Version 3
-
-`Version 3: Build on a prior pipeline and introduce one new module, with a teaser figure for the basic idea.`
-
-Writing structure:
-
-1. Start from prior pipeline setup.
-2. Introduce one new module as key innovation.
-3. Provide an observation that motivates the module design.
-4. Explain the module mechanism.
-5. Compare against generic alternatives and state why it is better.
-
-Sentence skeleton:
-
-1. `Inspired by previous methods, ...`
-2. `Our innovation is introducing ...`
-3. `We observe that ...`
-4. `Considering that ..., we introduce ...`
-5. `In contrast to ..., our module ...`
-
-Local cite:
-
-1. `references/examples/introduction/pipeline-version-3-new-module-on-existing-pipeline.md`
-
-### Pipeline Version 4
-
-`Version 4: Contribution comes from one important observation. Introduce key innovation first, then a listener-friendly observation as motivation, then method details, then benefits.`
-
-Writing structure:
-
-1. State key innovation first.
-2. State one intuitive observation as motivation.
-3. Explain implementation details.
-4. Explain technical advantage and empirical gain.
-
-Sentence skeleton:
-
-1. `Our innovation is ...`
-2. `We observe that ...`
-3. `Considering that ..., we ...`
-4. `This leads to ... and achieves ...`
-
-Local cite:
-
-1. `references/examples/introduction/pipeline-version-4-observation-driven.md`
-
-### Not Recommended Writing
-
-`Not recommended: If the method is simple, do not hide concrete method design in Introduction and only describe abstract insights to make the work look novel.`
-
-Expert note:
-
-1. In this template, the writing craft is about making a simple pipeline sound novel.
-2. The key caution: people often make the pipeline steps sound novel, not the real insight.
-3. In most cases this is not recommended. The better target is to clearly explain core contribution implementation in Introduction.
-
-Why not recommended (writing structure warning):
-
-1. Presenting only abstract insight without concrete pipeline steps weakens technical clarity.
-2. Introducing many new terms without mechanism-level explanation creates a novelty illusion.
-3. Reviewers may interpret this as shallow or incremental work.
-
-Local cite:
-
-1. `references/examples/introduction/pipeline-not-recommended-abstract-only.md`
-
-## Example Bank
-
-1. `references/examples/introduction-examples.md`
-2. `references/examples/introduction/version-1-task-then-application.md`
-3. `references/examples/introduction/version-2-application-first.md`
-4. `references/examples/introduction/version-3-general-to-specific-setting.md`
-5. `references/examples/introduction/version-4-open-with-challenge.md`
-6. `references/examples/introduction/technical-challenge-version-1-existing-task.md`
-7. `references/examples/introduction/technical-challenge-version-2-existing-task-insight-backed-by-traditional.md`
-8. `references/examples/introduction/technical-challenge-version-3-novel-task.md`
-9. `references/examples/introduction/pipeline-version-1-one-contribution-multi-advantages.md`
-10. `references/examples/introduction/pipeline-version-2-two-contributions.md`
-11. `references/examples/introduction/pipeline-version-3-new-module-on-existing-pipeline.md`
-12. `references/examples/introduction/pipeline-version-4-observation-driven.md`
-13. `references/examples/introduction/pipeline-not-recommended-abstract-only.md`
-
-## Quick Quality Checklist
-
-1. Does the first sentence of each paragraph state its message?
-2. Does each paragraph carry one message only?
-3. Are technical challenge, technical reason, and solved mechanism all explicit?
-4. Are claims in Introduction aligned with experiment evidence?
-5. Is terminology stable across all sections?
+For additional examples, use the [introduction examples index](examples/introduction-examples.md).

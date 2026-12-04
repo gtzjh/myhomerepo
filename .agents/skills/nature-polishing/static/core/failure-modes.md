@@ -1,29 +1,15 @@
-# Diagnose failure mode before editing
+# Diagnose at the requested scale
 
-Before rewriting, identify the main problem:
+For a local edit, check meaning, terminology, references, and sentence clarity
+in the supplied context. Recheck affected occurrences and dependent claims
+after a correction; another editing round alone does not require a full audit.
 
-- wrong paper type logic
-- missing gap or poor positioning
-- claim without evidence
-- evidence without a clear claim
-- missing boundary or limitation
-- Results and Discussion mixed together
-- weak title or abstract signal
-- inconsistent terminology, abbreviations, units, or notation across sections
-- evidence-complete but main-text-bloated Results
-- reviewer-driven additions appended without deleting redundant prose
-- the same claim or full statistical report repeated across Results and captions
-- sentence-level clutter only
+For section-level tightening or structural editing, identify the main obstacle:
+a missing question, unsupported claim, unclear evidence, misplaced material,
+or repetition. Resolve section purpose and evidence placement before sentence
+rhythm, using only supplied support. Flag missing content that prevents repair.
 
-Prioritize fixes in this order:
-
-`paper type -> section job -> evidence placement -> paragraph necessity -> claim/evidence/boundary -> sentence polish`
-
-Do not sentence-polish a draft whose section job is wrong. Surface the structural problem first, then polish.
-
-For Results or full-main-text work, load
-`../../../nature-shared/core/main-text-discipline.md`. Resolve evidence placement,
-revision accretion, explanatory recursion, and claim repetition before editing
-sentence rhythm.
-
-Terminology consistency is a cross-cutting check that runs at every level: build the Terminology Ledger on first contact (see `../../../nature-shared/core/terminology-ledger.md`) and enforce its canonical forms throughout the polish.
+When compressing Results or the main text, preserve the evidence needed to
+assess each claim and any contradictory or conclusion-changing result.
+Distinguish repetition from a necessary qualification. Move material to
+captions or SI only within the authorized scope, retaining its references.

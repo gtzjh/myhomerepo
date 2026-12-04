@@ -1,15 +1,8 @@
 # Section: Conclusion
 
-Use the three-part close:
+State the central contribution and the evidence-supported implication at the
+requested length. Include a brief evidence recap when needed to connect them;
+a fixed three-part close is not required.
 
-1. restate the central contribution
-2. summarize the key evidence or outcome
-3. state the implication with a boundary
-
-Do not introduce new data in the conclusion. Always run an overclaim check here.
-
-## Overclaim check
-
-- Does each claim trace back to evidence in this paper?
-- Are mechanism words (`demonstrates`, `proves`, `establishes`) backed by the right study design?
-- Is the scope of the implication narrower than or equal to the scope of the evidence?
+Keep conclusions within the study's evaluated scope. Flag claims that require
+new data or a stronger design, including unsupported mechanisms.

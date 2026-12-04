@@ -1,26 +1,10 @@
-# Section: Materials and Methods
+# Section: Materials and methods
 
-Methods should be specific, complete, transparent, and reproducible.
+Preserve the materials, conditions, parameters, controls, replicates, processing,
+and statistical procedures needed to interpret and reproduce the work.
+Abbreviate by citing an earlier report only when it contains the relevant detail.
 
-Another group should be able to determine:
-
-- whether the work conforms to ethical norms
-- what materials and conditions were used
-- which key parameters, controls, and replicates were used
-- how data were processed and analysed
-- which statistical tests and software versions were used
-
-It is acceptable to abbreviate by citing an earlier report only when that report truly contains the necessary detail.
-
-## Forbidden vague phrases
-
-Never leave wording such as:
-
-- `under standard conditions`
-- `using routine methods`
-- `data were analyzed statistically`
-- `differences were significant`
-- `samples were randomly assigned`
-- `the method was validated`
-
-Replace them with the actual reproducible information.
+Flag vague claims such as `under standard conditions`, `analysed statistically`,
+or `the method was validated` when the missing procedure affects reproducibility.
+Use supplied details to clarify them; otherwise ask a factual question. Do not
+invent a randomization procedure, validation design, or significance test.

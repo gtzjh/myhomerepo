@@ -1,16 +1,14 @@
 name: nature-polishing
-version: 6.6.0
-description: >
-  Declarative manifest for the static/dynamic split. SKILL.md uses this to
-  decide which fragments to load for a given polishing request.
+version: 6.7.0
+description: Task conditions and file mappings for academic polishing.
+
+# Paths are relative to this manifest. An axis value may map to several files.
+layout:
+  condition: placement or typesetting only, such as sparse pages, stranded headings, oversized or split figures, or multi-panel arrangement
+  path: references/latex-layout.md
+  guidance: Skip prose axes and references. For mixed layout and wording work, apply each route to the relevant part.
 
 always_load:
-  # Shared layer — common to nature-polishing and nature-writing
-  - ../nature-shared/core/reader-workflow.md
-  - ../nature-shared/core/paper-type-taxonomy.md
-  - ../nature-shared/core/ethics.md
-  - ../nature-shared/core/terminology-ledger.md
-  # Skill-local core
   - static/core/stance.md
   - static/core/failure-modes.md
   - static/core/output-format.md
@@ -18,84 +16,99 @@ always_load:
 axes:
   paper_type:
     detect: |
-      Decide what kind of paper or section is being polished. Default to research.
-      Use the user's stated framing first; fall back to inference from the text.
+      Use the author's type or infer it when section structure or interpretation
+      is in scope. Skip for sentence-only edits; use the taxonomy reference
+      only when the distinction matters and remains unclear.
     values:
-      research:       static/fragments/paper_type/research.md
-      methods:        static/fragments/paper_type/methods.md
-      hypothesis:     static/fragments/paper_type/hypothesis.md
-      algorithmic:    static/fragments/paper_type/algorithmic.md
-      review:         static/fragments/paper_type/review.md
+      research: static/fragments/paper_type/research.md
+      methods: static/fragments/paper_type/methods.md
+      hypothesis: static/fragments/paper_type/hypothesis.md
+      algorithmic: static/fragments/paper_type/algorithmic.md
+      review: static/fragments/paper_type/review.md
     default: research
     multi: false
 
   section:
     detect: |
-      Identify which section(s) the user wants polished. The user may name
-      one or several. If unclear, ask before loading. Skip this axis only
-      when the user provides standalone prose with no section context.
+      Use named or evident sections; several may apply. Skip for standalone
+      prose without section context. Ask only if the distinction affects the edit.
     values:
-      abstract:       static/fragments/section/abstract.md
-      intro:          static/fragments/section/intro.md
-      results:        static/fragments/section/results.md
-      discussion:     static/fragments/section/discussion.md
-      conclusion:     static/fragments/section/conclusion.md
-      title:          static/fragments/section/title.md
-      methods:        static/fragments/section/methods.md
+      abstract: static/fragments/section/abstract.md
+      intro: static/fragments/section/intro.md
+      results: static/fragments/section/results.md
+      discussion: static/fragments/section/discussion.md
+      conclusion: static/fragments/section/conclusion.md
+      title: static/fragments/section/title.md
+      methods: static/fragments/section/methods.md
     multi: true
 
   language:
     detect: |
-      Detect the source language of the draft. Use zh-to-en when the draft
-      is Chinese or shows strong Chinese-influenced English structure.
-      Otherwise use en.
+      Use zh-to-en when English translation from Chinese or repair of Chinese
+      sentence structure in English is requested; load both mapped files.
+      Use en for other English editing. Keep Chinese-only polishing in Chinese
+      and skip this axis. Source language alone does not authorize translation.
     values:
-      en:             static/fragments/language/en.md
-      zh-to-en:       static/fragments/language/zh-to-en.md
-    default: en
+      en: static/fragments/language/en.md
+      zh-to-en:
+        - static/fragments/language/en.md
+        - static/fragments/language/zh-to-en.md
     multi: false
 
   journal:
     detect: |
-      Use nature only for the flagship journal Nature. Use nat-comms for Nature
-      Communications and nat-mach-intell for Nature Machine Intelligence or
-      NMI. If the user says "Nature-family" generically or names another Nature
-      Portfolio subjournal, use generic and check that title's current guide.
+      Use nature for flagship Nature, nat-comms for Nature Communications,
+      and nat-mach-intell for Nature Machine Intelligence or NMI. Use generic
+      for unnamed or other journals, including other Nature Portfolio titles.
+      Exact formatting checks use the on-demand guides and current official rules.
     values:
-      nature:         static/fragments/journal/nature.md
-      nat-comms:      static/fragments/journal/nat-comms.md
+      nature: static/fragments/journal/nature.md
+      nat-comms: static/fragments/journal/nat-comms.md
       nat-mach-intell: static/fragments/journal/nat-mach-intell.md
-      generic:        static/fragments/journal/generic.md
+      generic: static/fragments/journal/generic.md
     default: generic
     multi: false
 
 references:
   on_demand:
-    - condition: polishing, restructuring, or shortening Results or full main text; deciding what belongs in main text versus captions or SI; preventing revision accretion; reducing statistical or claim repetition; or applying a paragraph necessity test
+    - condition: paper-type distinction affects a structural edit and remains unclear
+      path: ../nature-shared/core/paper-type-taxonomy.md
+    - condition: whole-manuscript narrative or reader-order audit
+      path: ../nature-shared/core/reader-workflow.md
+    - condition: terminology audit or recurring naming conflicts across the supplied passages
+      path: ../nature-shared/core/terminology-ledger.md
+    - condition: citation attribution, source provenance, or AI-use disclosure needs examination; verify current policy for submission decisions
+      path: ../nature-shared/core/ethics.md
+    - condition: substantive Results or main-text compression, evidence relocation between text/captions/SI, or repeated claims and statistics requiring structural repair
       path: ../nature-shared/core/main-text-discipline.md
-    - condition: target is flagship Nature, Nature Communications, Nature Machine Intelligence, or another Nature Portfolio title and the user is polishing or restructuring Results, Discussion, or their boundary; testing claim escalation; deciding whether local interpretation or robustness advances the claim; or separating necessary recap from redundant re-demonstration
+    - condition: Nature Portfolio target and Results/Discussion structure, claim progression, or their boundary needs revision
       path: ../nature-shared/core/nature-results-discussion.md
-    - condition: polishing, restructuring, or auditing any scientific Discussion; repairing its reverse-funnel movement or function sequence; distinguishing interpretation from Results replay; calibrating modal verbs or hedging; making limitations claim-specific; or converting generic future work into uncertainty-resolving next tests
+    - condition: Discussion interpretation, evidence strength, limitations, or future work needs an argument or modality audit beyond a local wording edit
       path: ../nature-shared/core/discussion-argument-language.md
-    - condition: target is flagship Nature, Nature Communications, Nature Machine Intelligence, or another Nature Portfolio title and the user is polishing or restructuring the Introduction or whole-manuscript narrative; building a fast problem funnel, exact knowledge gap, literature tension, question-first novelty, compact study roadmap, or Introduction–Results alignment
+    - condition: Nature Portfolio target and Introduction structure, knowledge gap, or alignment with Results needs revision
       path: ../nature-shared/core/nature-introduction.md
-    - condition: target is flagship Nature, Nature Communications, Nature Machine Intelligence, or another Nature Portfolio title and the user is polishing or restructuring the abstract; compressing the manuscript into a discovery-centred evidence chain; selecting one main claim, one or two decisive supports, optional core numbers, or a bounded field-level payoff
+    - condition: Nature Portfolio target and abstract structure or selection of findings and supporting evidence needs revision
       path: ../nature-shared/core/nature-abstract.md
-    - condition: needs Nature/Nature Communications article-level patterns for abstracts, intros, Results openings, Discussion, conclusions, titles
+    - condition: needs article-level patterns beyond section fragments
       path: references/published-article-patterns.md
-    - condition: empirical 2025 Nat Commun diction calibration — connector frequencies, the significantly red line, hedge/booster/tense word choices
+    - condition: user asks for historical 2025 Nature Communications diction observations
       path: references/nat-comms-2025-diction.md
-    - condition: needs section-specific move orders or phrase patterns
+    - condition: needs section-specific move sequences or adaptable sentence templates
       path: references/section-moves.md
-    - condition: needs hedging, transition, evidence, limitation, future-work phrases
+    - condition: needs alternative phrasing for evidence, qualifications, transitions, limitations, or future work
       path: references/phrasebank-playbook.md
-    - condition: needs academic style, register, article use, or mechanics checks
+    - condition: dedicated academic register, grammar, punctuation, or style audit
       path: references/style-guardrails.md
-    - condition: whole-manuscript consistency audit, or local discrepancies suggest wider terminology/unit/number drift, inconsistent counts, or claims contradicted by the paper's own tables; do not restart a full sweep merely because another editing round occurs
+    - condition: whole-manuscript consistency audit or discrepancies that warrant checking beyond the current passage
       path: ../nature-shared/core/consistency-sweep.md
-    - condition: needs deeper writing-strategy principles
+    - condition: argument, paragraph purpose, or citation logic needs repair beyond a section fragment
       path: references/writing-strategy.md
-    - condition: needs LaTeX layout/typesetting help (排版) — loose or sparse pages, stranded section headings, figures that don't fill the page or split across pages, "Float too large", multi-panel figure arrangement, or Supplementary Information that looks empty
-      path: references/latex-layout.md
-    - condition: target is Nature Machine Intelligence and exact content-type, word/display, data/code, initial-submission, or production requirements affect the polish
+    - condition: user requests concrete abstract, introduction, or method examples; select only the applicable example and preserve its source context
+      path: ../nature-writing/references/examples/index.md
+      guidance: In child indexes, resolve bare references/... paths from the nature-writing directory; Markdown links are relative to their containing file.
+    - condition: flagship Nature formatting or submission requirements affect the requested edit
+      path: ../nature-shared/journal-formats/nature.md
+    - condition: Nature Communications formatting or submission requirements affect the requested edit
+      path: ../nature-shared/journal-formats/nat-comms.md
+    - condition: Nature Machine Intelligence formatting, availability, conference-extension, or submission requirements affect the requested edit
       path: ../nature-shared/journal-formats/nature-machine-intelligence.md

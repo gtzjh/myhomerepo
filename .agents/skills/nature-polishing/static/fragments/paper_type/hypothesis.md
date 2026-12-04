@@ -1,17 +1,9 @@
 # Paper type: hypothesis-based
 
-The argument tries to establish or rule out a causal explanation.
+Make the hypothesis and the observations that could refute it explicit where
+the source provides them. Distinguish evidence that discriminates among
+explanations from evidence merely consistent with the hypothesis.
 
-## What the reader expects
-
-- a clearly stated hypothesis, framed before the evidence
-- a falsification path: what observations would refute it
-- evidence presented in support, against, or as boundary conditions
-- alternative explanations addressed, not ignored
-
-## Polishing priorities
-
-- Make the hypothesis statement explicit and locatable; do not bury it in the third paragraph of the Introduction.
-- Distinguish supporting evidence from consistent-but-non-discriminating evidence.
-- In the Discussion, address rival explanations before generalizing.
-- Hedging should match the strength of the causal claim. Avoid overclaiming mechanism from correlational data.
+Preserve contrary findings, alternative explanations, and boundary conditions.
+A causal explanation requires support from the study design; correlational
+agreement alone does not establish a mechanism.

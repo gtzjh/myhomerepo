@@ -1,17 +1,9 @@
 # Section: Title
 
-A strong title should:
+Name the subject and supported contribution in terms the intended reader can
+find and understand. Retain necessary technical terms; remove decorative
+wording and claims broader than the manuscript evidence.
 
-- tell the reader what to expect
-- avoid unnecessary technical language
-- be easy to search
-- be substantiated by data
-- create curiosity without sacrificing credibility
-
-Use `curiosity with credibility`, not empty cleverness. A hook is only acceptable if the claim remains fully defensible.
-
-## Polishing approach
-
-- If asked for alternatives, generate 3-5 candidates spanning declarative, question, and finding-led patterns; mark the most defensible.
-- Strip jargon that the target journal's general audience would not recognize.
-- Verify every quantitative claim in the title against the manuscript.
+When alternatives are requested, vary the emphasis where useful without forcing
+a fixed number or mixing question and declarative forms. Check quantitative
+claims against the supplied manuscript.

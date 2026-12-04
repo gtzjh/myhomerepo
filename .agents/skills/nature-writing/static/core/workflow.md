@@ -1,50 +1,59 @@
 # Writing workflow
 
-Use these steps for a new section or substantial restructuring. For a title, single paragraph, or follow-up edit, apply only the relevant steps and reuse established framing and terminology. Steps 1-3 are planning, step 3b checks unresolved choices, 4-6 are drafting, 7-8 are checking, and step 9 handles revision.
+Use these steps for a new section or substantial restructuring. For a title,
+single paragraph, or follow-up edit, apply only the relevant steps and reuse
+established framing and terminology.
 
 ## 1. Build a one-sentence argument
 
 > In [system/problem], we show [advance] using [approach], supported by [evidence], with [boundary].
 
-Force every section to serve this sentence. If the sentence cannot be written, the paper does not yet have an argument — surface that to the user.
+Each section should support this claim. Identify any missing claim, evidence,
+or boundary under step 3b.
 
 ## 1b. Build the Terminology Ledger
 
-On first contact with the material, extract the recurring terms, abbreviations, notation, and proper names into a Terminology Ledger before drafting any prose. Lock the canonical forms and reuse them across every section. See `../../../nature-shared/core/terminology-ledger.md`.
+Build or reuse the Terminology Ledger under
+`../../../nature-shared/core/terminology-ledger.md` before drafting.
+Follow `output-format.md` for when to show it.
 
 ## 2. Choose section architecture
 
 Pick the section structure from the relevant `section/*.md` fragment and, if needed, deeper patterns from `references/article-architecture.md`.
 
-## 3. Map each paragraph to one job
+## 3. Plan each paragraph around one main point
 
-Each paragraph must do exactly one job from: context, gap, approach, result, comparison, mechanism, implication, limitation.
-
-If a paragraph carries two jobs, split it before drafting.
+Evidence, comparisons, and interpretation may share a paragraph when they
+develop the same point. Split paragraphs when their main points differ.
 
 ## 3a. Allocate Results evidence before drafting
 
 When the task includes Results, a full manuscript, main-text compression, or
 main-versus-SI placement, load
-`../../../nature-shared/core/main-text-discipline.md`. Classify each result as
-core discovery, necessary support, qualification, robustness, heterogeneity,
-provenance detail, alternative inference, or edge case. Build the shortest
-sufficient main-text evidence chain and record the destination of everything
-else. Do not bury conclusion-changing evidence in SI.
+`../../../nature-shared/core/main-text-discipline.md`. Apply its result
+classification and placement rules, record each result's destination, and keep
+evidence that changes the central conclusion in the main text.
 
 ## 3b. Scoped alignment check
 
-Proceed from the supplied material and established task context. For a substantial draft, briefly state the core argument and consequential assumptions so the user can correct them; this update is not an approval gate.
+Follow the applicable writing rules for scope and authorization. Reuse
+established decisions and approvals. For a substantial draft, state the core
+argument and consequential assumptions for the user to check.
 
-Ask only when an unresolved choice would materially change the core argument, evidence meaning, or requested deliverable and cannot be resolved from context. Explain the choice and pause only the dependent passages. Continue independent work and mark missing facts with explicit placeholders rather than filling them in.
+Ask when a choice cannot be resolved from context and would materially change
+the argument, evidence meaning, or deliverable. Pause only dependent passages
+and continue independent work within the authorized scope. Mark unsupported
+facts with explicit placeholders. If sources conflict, resolve which is
+authoritative before drafting the affected claim.
 
-If the user explicitly requested outline approval before prose, deliver the outline and wait. Otherwise complete the requested draft and applicable checks without adding an outline-approval stage. Preserve existing approvals across follow-ups.
-
-When a requested voice cannot be inferred from supplied prose or prior corrections, ask for a short writing sample and calibrate to its style, never its claims or facts.
+Honor an explicit request for outline approval before prose. Otherwise complete
+the authorized draft and checks without adding another approval stage.
+If the requested voice remains unclear, ask for a writing sample and use its
+style without importing its facts.
 
 ## 4. Draft from evidence outward
 
-Keep claims near the data that support them. Do not stack claims at the top of a section then leave evidence at the bottom.
+Keep each claim near its supporting data.
 
 ## 5. Calibrate verbs to evidence strength
 
@@ -56,25 +65,23 @@ Sweep for `first`, `unique`, `unprecedented`, `comprehensive`, `complete`, `alwa
 
 ## 7. Run a paragraph-flow check
 
-- One paragraph, one message.
-- The first sentence is the topic / claim.
-- Each subsequent sentence has an explicit relation to the previous one (cause, comparison, restriction, example).
+- The opening establishes the paragraph's main point.
+- Each later sentence develops that point through evidence, explanation,
+  comparison, restriction, or an example.
 
 For full reverse-outlining, open `references/paragraph-flow.md`.
 
 ## 8. Return prose plus notes
 
-Output the draft together with explicit notes on assumptions, missing inputs, and where evidence is needed. See `output-format.md`.
+Return the requested prose and applicable notes under `output-format.md`.
 
-## 9. Revise by targeted edit, not full rewrite
-
-When the user reacts to a draft, "this is not what I meant" is usually local — a wrong claim, a mis-framed paragraph, the wrong result leading. Do not silently re-draft the whole section: a full rewrite breaks the paragraphs that were already right and forces the user to re-check everything.
+## 9. Revise within the requested scope
 
 - Focus on the paragraphs or claims the user flagged; keep unaffected passages verbatim.
-- If a requested fix requires changes to adjacent passages for consistency, explain and make the necessary changes within the authorized scope. Confirm only a material change to the argument or scope under step 3b, or when the user explicitly reserved structural approval.
-- Keep the Terminology Ledger (step 1b) stable across revisions unless the user changes a term; never let a revision reintroduce a variant of a locked term.
-- After revising, re-run only the checks relevant to what changed (steps 5-7), not the whole workflow.
-- If the user's redirection changes the original premise, use that correction and revisit step 3b only for choices that remain unresolved.
+- Make necessary adjacent consistency edits within the authorized scope and
+  explain them. Handle unresolved changes to the argument or scope under step 3b.
+- Reuse the Terminology Ledger and apply user corrections to the premise.
+- Re-run the checks relevant to the changes.
 - Every proposed addition triggers the main-text deletion check: identify the
   new sentence's function, find existing text with the same function, and prefer
   replacement or compression before appending. Re-run the paragraph necessity

@@ -1,63 +1,53 @@
-# LaTeX layout & float typesetting for Nature-style manuscripts
+# LaTeX layout and float placement
 
-## Contents
+Use for page spacing, figure placement, stranded headings, split figures, or
+sparse Supplementary Information. These remedies come from the existing
+layout troubleshooting notes. Their measurements and examples describe
+particular documents, not Nature submission requirements.
 
-- [0. Diagnosis workflow (do this first)](#0-diagnosis-workflow-do-this-first)
-- [1. The "loose / 松散" float page — top-align the glue](#1-the-loose-松散-float-page-top-align-the-glue)
-- [2. Wide-and-short figures can never fill a portrait page — fix at the source](#2-wide-and-short-figures-can-never-fill-a-portrait-page-fix-at-the-source)
-- [3. Do NOT rotate to landscape (Nature house style)](#3-do-not-rotate-to-landscape-nature-house-style)
-- [4. Float backlog → stranded section headings](#4-float-backlog-stranded-section-headings)
-- [5. [H] and placeins — sharp edges](#5-h-and-placeins-sharp-edges)
-- [6. Multi-panel main-text figures — stack, don't cram](#6-multi-panel-main-text-figures-stack-dont-cram)
-- [7. Page-count is not the metric — fullness is](#7-page-count-is-not-the-metric-fullness-is)
-- [8. Quick checklist](#8-quick-checklist)
+## Diagnose and verify
 
+1. Inspect the current PDF and compilation log. `Float too large for page`
+   indicates that the float and caption exceed the available height;
+   `Overfull \vbox` can indicate vertical overflow. Resolve undefined
+   references or citations using the project's build sequence. With
+   `xr-hyper`, the referenced document may need to be built before the main
+   document.
+2. Render the affected pages and inspect them. A contact sheet helps locate
+   whitespace, split floats, and headings separated from their content.
+   PyMuPDF's `get_pixmap` can generate page images.
+3. Measure the source figure and the actual text area. For a figure fitted to
+   text width, `displayed height = text width / aspect ratio`. Include the
+   heading, introduction, subcaptions, caption, and spacing in the page budget.
+4. Apply the remedy matching the symptom, then compile and inspect the
+   affected pages and their neighbours. Check the final log and page sequence
+   for overflow, missing references, and displaced content.
 
-Deep reference for **typesetting/layout** requests (排版): loose pages, stranded
-headings, figures that don't fill the page, "Float too large", page-splitting
-figures, Supplementary Information that looks sparse. This is about *placement*,
-not prose. Load it when the user asks to fix layout, spacing, figure placement,
-page breaks, or "make it less empty / more compact / more beautiful".
+Layout cannot be verified from TeX alone. If compilation or rendering is
+unavailable or outside the authorized scope, report that the layout remains
+unverified. Follow the project's build rules and the user's compilation
+instructions.
 
-Golden rule: **change → compile → render to image → look → iterate.** Never judge
-layout from the `.tex` alone. Measure, don't guess.
+## Float-page spacing
 
----
-
-## 0. Diagnosis workflow (do this first)
-
-1. Compile and read the log for the three signals that matter:
-   - `Float too large for page by Xpt` — a float (often figure+caption) exceeds the text height.
-   - `Overfull \vbox` — content ran past the bottom margin (often `[H]` placement).
-   - `Reference ... undefined` / `Citation ... undefined` — re-run needed (and for `xr-hyper`, compile the SI first, then the main file twice).
-2. Render pages to PNG and *look*. With pymupdf:
-   `fitz.open(pdf)[i].get_pixmap(dpi=90).save(...)`. Build a **contact sheet**
-   (all pages as a grid) to spot whitespace, stranded headings, and split floats at a glance.
-3. Measure figure aspect ratios from the source PDFs (`pypdf` mediabox, or pymupdf):
-   `aspect = width/height`. Then `displayed_height_pt ≈ textwidth_pt / aspect`.
-   For a 1-in-margin `article` on US Letter, `\textwidth ≈ 468 pt`, usable
-   `\textheight ≈ 620–650 pt`. Budget every page against that height.
-
----
-
-## 1. The "loose / 松散" float page — top-align the glue
-
-**Symptom:** a page holding only floats (two tables, or a figure) has a big band of
-whitespace in the middle / above, content seemingly centered with gaps.
-
-**Cause:** LaTeX's float-page glue is rubber and spreads floats to fill the page:
-`\@fptop = 0pt plus 1fil`, `\@fpsep = 8pt plus 2fil`, `\@fpbot = 0pt plus 1fil`.
-
-**Fix:** top-align floats so they pack from the top and slack collects at the bottom
-(reads as an intentional page tail, not "loose"):
+A page containing only floats can have large gaps because LaTeX stretches
+`\@fptop`, `\@fpsep`, and `\@fpbot`. If top alignment is desired, the following
+example collects spare space below the floats:
 
 ```latex
 \makeatletter
-\setlength{\@fptop}{0pt}            % no stretch at top → floats start at top
-\setlength{\@fpsep}{14pt}           % fixed gap between stacked floats
-\setlength{\@fpbot}{0pt plus 1fil}  % all slack to the bottom
+\setlength{\@fptop}{0pt}
+\setlength{\@fpsep}{14pt}
+\setlength{\@fpbot}{0pt plus 1fil}
 \makeatother
-% Let a page hold more float and less forced text:
+```
+
+The recorded case used this in an SI preamble to align two tables. Apply it
+only when the class permits the change and the affected float pages need it.
+Placement parameters can also be adjusted when LaTeX is reserving unnecessary
+text space. These are example values to test, not a required block:
+
+```latex
 \renewcommand{\topfraction}{0.95}
 \renewcommand{\bottomfraction}{0.95}
 \renewcommand{\textfraction}{0.06}
@@ -66,146 +56,95 @@ whitespace in the middle / above, content seemingly centered with gaps.
 \setlength{\floatsep}{14pt plus 3pt minus 3pt}
 ```
 
-This single change fixed the spread-apart table pages in practice (a two-table page
-went from a centered gap to a tight top-aligned block). Apply it in the SI preamble.
+## Figures constrained by width
 
----
+A wide, short figure cannot become taller at a fixed display width without
+changing its aspect ratio. For example, an aspect ratio of 3.3:1 at about
+468 pt wide gives a height of about 142 pt. Stretching only the displayed
+height distorts the figure.
 
-## 2. Wide-and-short figures can never fill a portrait page — fix at the source
+When the task includes figure regeneration, a taller source layout can improve
+readability and page use. The original notes used roughly 1.9:1 to 2.2:1 for
+two stacked panels. Treat this as a starting point for that arrangement;
+calculate the ratio from the actual page and caption budget. Changing a
+plotting size from `(17, 4.1)` to `(17, 6.8)` illustrates increasing height,
+not a universal target.
 
-**Symptom:** a figure (e.g. a 1×N strip of per-dataset bars) sits at full width but is
-short (aspect 3:1–4:1), leaving ~40–50% of the page empty; it also tends to strand the
-next heading (see §4).
+Before regeneration, reproduce the current figure with the original settings
+and compare it with the supplied version. Confirm data, labels, fonts, colours,
+and panel order; use a pixel comparison when the rendering environment permits
+it. Modify only the source function and asset requested by the user. Main-text
+and SI figures may be generated separately.
 
-**Why LaTeX can't fix it:** the figure is width-bound at `\textwidth`. A 3.3:1 figure
-at 468 pt wide is only ~140 pt tall. You cannot make it taller without making it wider
-than the text, and stretching (`height=...` without keeping aspect) distorts it.
+Increasing source height at a fixed display width does not enlarge text.
+To enlarge labels, increase the source font size or reduce source width while
+checking the resulting layout. Leave room for captions: the recorded example
+allocated about 80 pt to a five- or six-line caption, but actual line spacing
+and wrapping determine the required height.
 
-**Correct fix — regenerate the figure with a taller aspect** (target ~**1.9:1–2.2:1**)
-so two stacked panels + caption fill the portrait page. In matplotlib this is just the
-`figsize` height, e.g. `figsize=(17, 4.1)` → `figsize=(17, 6.8)`. Then:
+Prefer an upright arrangement when it preserves readability. Rotation can be
+appropriate for a genuinely wide table or figure if the target requirements
+allow it. The original notes did not supply a source for a general Nature ban
+on landscape pages; verify the applicable journal instructions before treating
+orientation as a compliance requirement.
 
-- **Verify faithfulness before trusting regeneration:** re-run at the *original* size
-  first and pixel-diff against the shipped PDF. Only if identical do you trust that
-  changing the height won't drift fonts/colors/style.
-- **Only touch the SI branch.** Main-text and SI versions are often produced by
-  different functions (`plot_avg_bar` vs `plot_grouped_bar`); change only the one the
-  SI uses, or you'll silently alter approved main-text figures.
-- **Font-size caveat:** the on-page text size is set by the *display width* (figure
-  scaled to `\textwidth`). Making a figure *taller* does **not** enlarge tick/label
-  fonts — it only adds vertical extent (taller bars, more breathing room). To enlarge
-  labels you must *narrow* the figure (more scale-up to `\textwidth`) or bump the
-  in-plot font, not add height.
-- **Mind the caption budget.** A 5–6 line caption is ~80 pt. Size the figure so
-  `heading + intro + 2 panels + subcaptions + caption ≤ usable height`. A long-caption
-  figure (e.g. a timeline) often needs to be ~0.5 in shorter than a short-caption one.
+## Headings separated from their figures
 
----
-
-## 3. Do NOT rotate to landscape (Nature house style)
-
-Nature / Nature Communications discourage rotated/landscape figures that force the
-reader to turn the page. **Prefer a taller redraw (§2) over `\rotatebox` /
-`sidewaysfigure`.** Landscape is *tolerated* in SI for genuinely un-squarable figures,
-but try the redraw first. If the user defers ("do what Nature does"), choose upright.
-
----
-
-## 4. Float backlog → stranded section headings
-
-**Symptom (very common in figure-heavy SI):** two or more section headings pile at the
-top of a page above a huge empty gap; their figures appear pages later.
-
-**Cause:** big floats can't be placed, so they defer; meanwhile body text and the next
-`\section` keep flowing and stack up. The headings out-run their figures.
-
-**Fix — bind each figure section into a "heading + figure" unit:**
-
-1. Make the figure short enough to *share a page* with its heading + intro
-   (`heading + intro + figure ≤ usable height`; see §2 caption budget).
-2. Start the section on a fresh page: `\clearpage` immediately before the `\section`.
-   This guarantees full height is available.
-3. Pin the figure with `[H]` (needs `\usepackage{float}`) right after the heading/intro
-   so it cannot float away:
+A large deferred float can leave later section headings ahead of their figures.
+First make the figure, caption, heading, and introduction fit within the text
+area. For a figure-focused SI section that should occupy its own page,
+`\clearpage` and `[H]` can keep the section together:
 
 ```latex
 \clearpage
 \section{Per-dataset context scaling}
-Figure~\ref{fig:scaling} shows ...        % short intro
-\begin{figure}[H]                         % H = exactly here, no floating
-  ...two stacked panels...
+Figure~\ref{fig:scaling} shows ...
+\begin{figure}[H]
+  ...
   \caption{...}\label{fig:scaling}
 \end{figure}
 ```
 
-Result: a fresh page with heading + intro + figure + caption that fills the page, with
-no stranded heading.
+`[H]` requires the `float` package and prevents floating. If the figure does
+not fit, it can move to the next page or overflow. Inspect the preceding
+section too: flushing its trailing float can strand that section's text.
+Resize or adjust that float only if the combined layout requires it.
 
-**Also pin the *preceding* section's trailing figure.** A `\clearpage` before a heading
-flushes the page early — if the previous section ended with a big floating figure whose
-intro text is still on the page, you strand that text instead. Give that trailing figure
-`[H]` too (and size it to fit with its intro), so the page before the `\clearpage` is
-also full. (In practice: a timeline figure had to be shrunk ~10% so its intro paragraph
-+ figure + long caption fit one page.)
+`\usepackage[section]{placeins}` inserts a `\FloatBarrier` at each section.
+It can prevent a backlog, but an oversized figure can still leave a heading
+alone. Use barriers with a measured fit, not as a substitute for sizing.
+Likewise, avoid adding `\clearpage` to every section; short sections can then
+produce nearly empty pages.
 
----
+## Multiple panels
 
-## 5. `[H]` and `placeins` — sharp edges
-
-- **`[H]`** (float package) does not float. If the figure doesn't fit in the remaining
-  space it either page-breaks *before* itself (stranding preceding text) or overflows
-  (`Overfull \vbox`). Safe only when you guarantee room — hence pair it with `\clearpage`
-  and size-to-fit. Great for the heading+figure unit; risky mid-page.
-- **`\usepackage[section]{placeins}`** puts a `\FloatBarrier` at every `\section`, keeping
-  a section's floats inside it. Useful against backlog — **but** it flushes the previous
-  float and can strand the *current* heading alone on a page if that section's figure is
-  too tall to share. It fixed a two-heading pile-up yet produced one-heading-per-empty-page
-  until figures were also shortened. Use it *with* §2/§4 sizing, not as a standalone cure.
-- **Don't blanket-`\clearpage` every section.** Section-boundary clearpages create
-  near-empty pages when a section is short. Use `\clearpage` surgically (figure sections,
-  §4), not everywhere. (Removing 8 blanket clearpages once took an SI 23→21 pages with
-  even density.)
-
----
-
-## 6. Multi-panel main-text figures — stack, don't cram
-
-- A 2×2 grid shrinks panels; for **wide** panels prefer a **single-column vertical stack**
-  (`a` over `b` over `c` over `d`), each near full width, on a dedicated float page `[p]`.
-  Reads larger and matches a 2-panel `a/b` stacked figure elsewhere.
-- Tune inter-panel space with `\vspace` between `subfigure`s (e.g. `0.3em–0.8em`).
-- If you see `Float too large for page by X pt` and X is small (<5 pt), shave the
-  smallest thing first: reduce inter-panel `\vspace`, or panel width by ~2%, before
-  touching the figure itself.
+For wide panels, a vertical stack can preserve readable labels better than a
+2 by 2 grid. It may fit on a dedicated float page using `[p]`. For example,
+with the `subcaption` package:
 
 ```latex
-\begin{figure}[p]\centering
-  \begin{subfigure}{0.66\textwidth}\includegraphics[width=\textwidth]{a}\caption{}\end{subfigure}
+\begin{figure}[p]
+  \centering
+  \begin{subfigure}{0.66\textwidth}
+    \includegraphics[width=\textwidth]{example-a}
+    \caption{}
+  \end{subfigure}
   \vspace{0.3em}
-  \begin{subfigure}{0.66\textwidth}\includegraphics[width=\textwidth]{b}\caption{}\end{subfigure}
-  ...
-  \caption{...}\label{...}
+  \begin{subfigure}{0.66\textwidth}
+    \includegraphics[width=\textwidth]{example-b}
+    \caption{}
+  \end{subfigure}
+  \caption{...}\label{fig:example}
 \end{figure}
 ```
 
----
+The file names and dimensions are illustrative. Choose panel width from
+readability and the total height. If overflow is only a few points, reduce
+inter-panel spacing or slightly reduce panel width before redesigning the
+source. The original notes used `0.3em` to `0.8em` spacing and about a 2% width
+reduction for small overflows.
 
-## 7. Page-count is not the metric — *fullness* is
-
-Tightening loose pages can *reduce* count; enlarging short figures to fill pages can
-*increase* it. Both are correct. A 20-page SI where every page is full beats a 19-page SI
-with half-empty figure pages. Optimize for even density and no stranded headings, not for
-the smallest page count.
-
----
-
-## 8. Quick checklist
-
-- [ ] Top-aligned float glue in the preamble (§1).
-- [ ] Wide-short figures regenerated to ~2:1, SI branch only, faithfulness pixel-checked (§2).
-- [ ] Upright, not landscape (§3).
-- [ ] Each figure section: `\clearpage` + `[H]` heading-figure unit; trailing figure of the
-      previous section also `[H]` and sized to fit (§4).
-- [ ] No blanket section clearpages; no stranded headings (§5).
-- [ ] Compile clean: no "Float too large", no "Overfull \vbox", no undefined refs.
-- [ ] Contact-sheet the final PDF and eyeball every page (§0).
+Judge the result by readable figures, balanced spacing, and headings attached
+to their content. Page count may increase when figures become legible or
+decrease when unnecessary breaks are removed; neither change alone proves
+that the layout improved.

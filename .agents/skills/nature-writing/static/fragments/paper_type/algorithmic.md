@@ -8,10 +8,10 @@ A procedure, tool, or system is proposed; the paper must show it performs reliab
 
 ## Drafting rules
 
-- Separate "what the system is" from "why it works" from "how well it works." Do not braid them. A common failure is mixing design rationale with evaluation results in the same paragraph.
-- Every performance claim must specify dataset, metric, baseline, and conditions. Bare numbers do not survive review.
+- Distinguish the system design, its rationale, and its evaluation results.
+- Every performance claim must specify dataset, metric, baseline, and conditions.
 - Avoid marketing verbs (`leverages`, `enables`, `empowers`) unless they carry concrete information.
-- The Discussion must name the failure modes the experiments revealed, not only the wins. Reviewers trust papers that report their own limits.
+- The Discussion must name the failure modes the experiments revealed.
 
 ## Module / pipeline writing
 

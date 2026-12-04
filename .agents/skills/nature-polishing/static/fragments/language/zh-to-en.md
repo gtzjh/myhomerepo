@@ -1,19 +1,19 @@
-# Language: Chinese-to-English
+# Language: Chinese to English
 
-When the source is Chinese or strongly Chinese-influenced English, do not translate clause-by-clause.
+Use for requested Chinese-to-English translation or repair of Chinese sentence
+structure in English. Identify the source propositions before drafting,
+without returning a separate list unless it helps resolve ambiguity.
 
-## Workflow
-
-1. Extract the core propositions first. List them in plain English before drafting prose.
-2. Reconstruct explicit logical links: contrast, cause, implication, limitation. Chinese academic prose often elides these connectives — restore them.
-3. Verify terminology, causality, and hedging strength against the source.
-4. Keep technical terms, gene/protein names, model names, dataset names, and statistical terms stable; do not "translate" them into rough paraphrases.
-5. Apply the English sentence and paragraph rules from `language/en.md` only after the logic is rebuilt.
-
-## Common Chinese-influenced patterns to fix
-
-- Topic-comment chains rewritten as subject-verb sentences.
-- Strings of short clauses joined by commas — split or add connectives.
-- Vague generalizations (`many studies have shown`) — convert to specific citations or remove.
-- Hedging asymmetry: Chinese drafts often understate; English Nature-style asks for precise hedging matched to evidence strength, neither over- nor under-claiming.
-- Repetition of the topic noun where English would use a pronoun or omit it.
+- Reshape topic-comment sequences and comma-linked clauses into clear English
+  sentences. Make logical links explicit only when supported by the source;
+  ask about a missing causal or contrast relation instead of supplying one.
+- Preserve technical names and the established translations of terms. Use
+  pronouns only where their referents remain clear.
+- Match the source's uncertainty and attribution. Translate `可能`, `提示`, and
+  similar expressions in context; `may`, `could`, and `suggest` express different
+  meanings and are not interchangeable stylistic options.
+- Keep citation placeholders attached to their claims. Flag an unsupported
+  `many studies have shown` instead of inventing references or silently removing
+  a substantive claim.
+- When paired Chinese and English text is requested, synchronize facts, terms,
+  scope, and uncertainty across both versions.

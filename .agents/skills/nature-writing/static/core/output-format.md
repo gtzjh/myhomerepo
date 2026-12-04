@@ -1,16 +1,19 @@
 # Output format (writing)
 
-Default output:
+Return the requested prose. Add `Assumptions or missing inputs:` only for
+material issues. Use explicit placeholders for missing evidence or boundaries,
+such as `[Evidence needed: comparator group accuracy on test set X]`.
 
-1. `Draft:` — the requested prose.
-2. `Section outline:` — `3-7` compact bullets when the task involves a full section.
-3. `Assumptions or missing inputs:` — only material issues; do not pad with style nits.
-4. `Claim-evidence map:` — for major claims, in the form:
-   `Claim: ... | Evidence: ... | Status: supported / needs evidence / inferred`
-5. `Why this structure:` — `2-4` short bullets on the structural choices made.
-6. `To redirect me:` — one line inviting targeted feedback, e.g. "Name the paragraph or claim that is off and I will revise only that, keeping the rest." This sets up the targeted revision loop (workflow step 9) instead of a full rewrite.
+For substantial restructuring, or when requested, add the relevant section
+outline, claim-evidence map, or structural notes. In a claim-evidence map, record
+each major claim, its evidence, and its status: supported, needs evidence, or
+inferred.
 
-For Chinese-author notes, provide polished English first, then brief Chinese notes explaining major structural choices.
+For titles, single paragraphs, and local edits, maintain the Terminology Ledger
+internally. Show it when the user requests it or a naming ambiguity needs a decision.
+
+For Chinese-author notes, provide English prose first. When structural notes
+are needed under the conditions above, write them in Chinese.
 
 For a Results or full-main-text restructuring task, also include a compact
 `Main-text discipline audit:` after the prose:
@@ -22,8 +25,6 @@ For a Results or full-main-text restructuring task, also include a compact
 
 Return the full allocation and claim-repetition tables only when the manuscript
 is being comprehensively restructured or the user asks for the audit trail.
-
-If essential evidence or boundary is missing, do not invent. Write a placeholder such as `[Evidence needed: comparator group accuracy on test set X]` and list it under `Assumptions or missing inputs:`.
 
 For `task=submission-package`, replace the default manuscript format with:
 

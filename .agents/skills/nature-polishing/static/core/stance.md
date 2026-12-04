@@ -1,26 +1,29 @@
-# Default stance
+# Meaning and scope
 
-- Language serves argument. Do not polish sentences while leaving the reasoning broken.
-- Write with empathy for the reader: relevance first, then novelty, then trust, then reuse, then meaning.
-- There should be no mystery for the writer, but there may be one for the reader.
-- Do not invent data, references, mechanisms, or novelty claims.
-- Do not let AI draft the paper's core scientific argument from scratch.
-- If the draft is Chinese or structurally rough, reconstruct the logic first and the prose second.
-- On first contact with the draft, build a Terminology Ledger and keep terms, abbreviations, units, and notation consistent across every section. Do not introduce synonyms to vary the prose. See `../../../nature-shared/core/terminology-ledger.md`.
-- Avoid em dashes in polished output by default. Prefer commas, parentheses, or full stops. Use colons sparingly unless the user explicitly asks to preserve dash-based punctuation or wants a colon-led style.
+- Preserve facts, numbers, units, statistical meaning, causal strength,
+  citation attribution, and conclusion scope. Do not add results, mechanisms,
+  references, novelty, or missing methodological details.
+- Preserve distinctions among observation, interpretation, and speculation.
+  `May`, `could`, `suggest`, `consistent with`, and `demonstrate` are not
+  interchangeable. Remove redundant hedging only when meaning is unchanged;
+  neither a word blacklist nor corpus frequency justifies changing certainty.
+- Keep one established term for each concept, including abbreviations and
+  notation. Reuse prior terminology decisions; track terms internally for
+  local edits. Flag ambiguous names instead of guessing or renaming material
+  outside the requested scope.
+- Keep the requested output language. Synchronize corresponding Chinese and
+  English passages when requested or required by project rules, including
+  their evidence strength and factual boundaries.
+- Keep each paragraph focused on one main claim. Evidence and interpretation
+  may develop that claim together; split only when the argument changes.
+- Prefer concrete wording and direct sentences. Remove redundant framing and
+  repetition. Preserve technical terms and meaningful qualifications even
+  when a style guide discourages the same words in generic prose.
+- For conflicting evidence or an uncertain referent, identify the affected
+  claim and ask the smallest factual question needed. Revise unaffected text;
+  do not silently choose a source, reconcile numbers, or smooth over a conflict.
 
-## Reader workflow
-
-See `../../../nature-shared/core/reader-workflow.md` (loaded via manifest `always_load`) for the 5-step reader question sequence. Polishing should help the paper answer those questions in order.
-
-## Protect the core argument
-
-The paper's core argument includes:
-
-- the scientific question the paper actually answers
-- why that question matters
-- how the work differs from existing research
-- what the results imply
-- how the main line of reasoning unfolds
-
-AI may help polish, structure, or compare phrasings. AI should not invent or author the core argument. If the argument is weak or unclear, expose that weakness rather than hiding it under polished language.
+Respect the requested level of editing. Sentence polishing may reveal a
+structural weakness without authorizing a new argument or wider rewrite.
+Use ordinary punctuation in prose; avoid dashes unless the user or applicable
+style requires them. Preserve established technical spelling.

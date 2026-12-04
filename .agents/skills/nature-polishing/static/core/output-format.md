@@ -1,21 +1,20 @@
-# Output format
+# Output
 
-Default output:
+For a short passage or local follow-up, return the revised text and any factual
+question that blocks a reliable edit. Use plain prose unless the user requests
+source markup. Keep routing, routine checks, and terminology tracking internal.
 
-1. The polished text as plain prose, not in a code block.
-2. `Revision notes:` with `3-5` short bullets on the major structural and stylistic changes.
-3. If the rewrite changed section logic, say so explicitly.
+Add material only when it helps the requested task:
 
-If the user asks for side-by-side revision, provide:
+- Explain substantial changes to section logic or unresolved evidence issues.
+- Provide an original/revised comparison when requested or needed to assess
+  competing interpretations.
+- Show a terminology table for a terminology audit or a naming decision that
+  cannot be resolved from context.
+- For substantial main-text compression or relocation, give a compact record
+  of what changed, where essential evidence remains, and the word-count change.
+  Provide full allocation or repetition tables only when requested or needed
+  to review the restructuring.
 
-- `Original`
-- `Polished`
-- `Why changed`
-
-If any paragraph's structural problem could not be fixed without inventing content, say so under `Revision notes:` instead of papering over it.
-
-When the main-text discipline is triggered, add a compact
-`Main-text discipline audit:` that identifies material kept, replaced,
-compressed, relocated to SI/caption, or deleted; states which descriptive and
-primary inferential quantities remain in the main text; and reports the
-before/after word count. Do not bury the polished prose under the audit.
+Honor requested bilingual output and note language. A local edit does not
+require a fixed number of revision notes or a structure audit.

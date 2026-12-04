@@ -1,9 +1,6 @@
 name: nature-writing
 version: 1.5.0
-description: >
-  Declarative manifest for the static/dynamic split. SKILL.md uses this to
-  decide which fragments to load for a drafting, restructuring, or
-  initial-submission request.
+description: Routing criteria and file mappings for manuscript and initial-submission tasks.
 
 always_load:
   # Shared layer — common to nature-polishing and nature-writing
@@ -23,8 +20,8 @@ axes:
       pre-submission materials such as an initial cover letter, title page,
       highlights, author contributions, availability/declaration statements,
       reviewer suggestions, or a complete submission checklist. Use manuscript
-      for manuscript sections and argument development. Revision correspondence
-      after an editor decision belongs to nature-response, not this skill.
+      for manuscript sections and argument development. Post-decision
+      correspondence follows the applicable reviewer-response workflow.
     values:
       manuscript:          static/fragments/task/manuscript.md
       submission-package: static/fragments/task/submission-package.md
@@ -33,10 +30,8 @@ axes:
 
   paper_type:
     detect: |
-      Decide what kind of paper or section is being drafted. Default to research.
-      Use the user's stated framing first; fall back to inference from their
-      material. Map writing's older taxonomy (mechanism/method/resource/device/
-      model/clinical/materials/computational/interdisciplinary) onto these five.
+      Use the user's stated type or infer it from the supplied material.
+      Use the always-loaded paper-type taxonomy for definitions and legacy terms.
     values:
       research:       static/fragments/paper_type/research.md
       methods:        static/fragments/paper_type/methods.md
@@ -49,9 +44,9 @@ axes:
   section:
     detect: |
       Identify which section(s) the user wants drafted or rebuilt. The user
-      may name one or several. Ask before loading when ambiguous and load
-      cost matters. Title and abstract often need to be drafted last but
-      planned early.
+      may name one or several. Resolve material ambiguity under the core
+      workflow's scoped alignment check. Skip this axis for submission materials
+      or an argument paragraph with no section context.
     values:
       abstract:       static/fragments/section/abstract.md
       intro:          static/fragments/section/intro.md
@@ -93,33 +88,33 @@ axes:
 
 references:
   on_demand:
-    - condition: task is manuscript and the user is drafting, restructuring, or compressing Results or full main text; deciding what belongs in main text versus captions or SI; preventing revision accretion; reducing statistical or claim repetition; or building the shortest sufficient evidence chain
+    - condition: manuscript task includes Results drafting or restructuring, full-main-text compression, main-text/caption/SI placement, or additions that repeat existing claims or statistics
       path: ../nature-shared/core/main-text-discipline.md
-    - condition: target is flagship Nature, Nature Communications, Nature Machine Intelligence, or another Nature Portfolio title and the user is drafting or restructuring Results, Discussion, or their boundary; testing claim escalation; deciding whether local interpretation or robustness advances the claim; or separating necessary recap from redundant re-demonstration
+    - condition: any Nature Portfolio target and Results or Discussion drafting, restructuring, or an audit of claim progression, interpretation, robustness, or repetition
       path: ../nature-shared/core/nature-results-discussion.md
-    - condition: drafting, restructuring, or auditing any scientific Discussion; choosing the opening anchor and reverse-funnel movement; positioning findings against prior work; calibrating modal verbs or hedging; writing claim-specific limitations; or deriving future work from a named uncertainty
+    - condition: any Discussion drafting, restructuring, or audit of interpretation, relation to prior work, claim strength, limitations, or future work
       path: ../nature-shared/core/discussion-argument-language.md
-    - condition: target is flagship Nature, Nature Communications, Nature Machine Intelligence, or another Nature Portfolio title and the user is drafting or restructuring the Introduction or whole-manuscript narrative; building a fast problem funnel, exact knowledge gap, literature tension, question-first novelty, compact study roadmap, or Introduction–Results alignment
+    - condition: any Nature Portfolio target and Introduction or whole-manuscript narrative work, including gap definition, literature framing, study rationale, or alignment with Results
       path: ../nature-shared/core/nature-introduction.md
-    - condition: target is flagship Nature, Nature Communications, Nature Machine Intelligence, or another Nature Portfolio title and the user is drafting or restructuring the abstract; compressing the manuscript into a discovery-centred evidence chain; selecting one main claim, one or two decisive supports, optional core numbers, or a bounded field-level payoff
+    - condition: any Nature Portfolio target and abstract drafting, restructuring, or selection of its main finding, supporting evidence, numbers, and implications
       path: ../nature-shared/core/nature-abstract.md
     - condition: needs section-level structure, argument order, or published-article patterns
       path: references/article-architecture.md
     - condition: genre-aware 2025 Nat Commun empirical structure, quantified connector/diction preferences, or research/review/perspective/comment/benchmark differences
       path: references/nat-comms-2025-corpus.md
-    - condition: drafting/revising abstract; especially challenge-contribution forms
+    - condition: abstract fragment is insufficient or challenge/contribution templates are needed
       path: references/abstract.md
     - condition: drafting/revising a Nature-family broad-audience summary paragraph or introduction opening
       path: references/nature-summary-paragraph.md
-    - condition: drafting/revising introduction, task framing, technical challenge, contribution framing
+    - condition: introduction fragment is insufficient or task, technical-challenge, or contribution templates are needed
       path: references/introduction.md
     - condition: rebuilding related work as topic synthesis
       path: references/related-work.md
-    - condition: writing method sections, pipeline modules, module motivation, technical advantages
+    - condition: method fragment is insufficient or module, motivation, or technical-advantage templates are needed
       path: references/method.md
-    - condition: planning/writing experiments around baselines, ablations, metrics
+    - condition: experiment fragment is insufficient or baseline, ablation, or metric planning is needed
       path: references/experiments.md
-    - condition: writing a bounded conclusion with contribution, evidence, impact, limitation
+    - condition: conclusion fragment is insufficient for organizing contribution, evidence, impact, or limitations
       path: references/conclusion.md
     - condition: user asks whether a paragraph flows; use reverse outlining
       path: references/paragraph-flow.md

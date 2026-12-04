@@ -24,13 +24,9 @@ Then write English in the order required by the section, not in the order of the
 | `显著提高 / 明显改善` without baseline | Add the comparator or soften the verb |
 | `首次 / 创新性` without scope | Replace with a bounded novelty claim |
 | Mechanism inferred from correlation | Use `suggests`, `is consistent with`, or ask for mechanistic evidence |
-| Results mixed with implications | Put observation in Results, meaning in Discussion |
+| Results mixed with implications | Keep interpretation supported by the current experiment in Results; move broader implications to Discussion |
 | Repeated topic noun where English would use a pronoun | Replace or elide |
 | Strings of short clauses joined by commas | Split or add explicit connectives |
-
-## Output convention
-
-For Chinese-author notes, provide polished English **first**, then brief Chinese notes explaining major structural choices. This lets a Chinese author verify intent without re-reading the English from scratch.
 
 ## Deeper reference
 
