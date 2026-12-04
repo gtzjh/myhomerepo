@@ -2,13 +2,9 @@
 
 ## AI辅助写作流程
 
-1. **限定范围。** 每次先与用户确定一个自然段、`subsection` 或 `subsubsection`，在该范围内讨论和写作。
+1. **反复澄清需求。** 用户陈述需求后，主 agent 主动追问不明确之处，包括写作重点、必须包含的内容、需要突出的论点、不能说的内容和论述边界。相互独立的问题一起提出，有依赖的问题按顺序澄清。
 
-2. **反复澄清需求。** 用户陈述需求后，主 agent 主动追问不明确之处，包括写作重点、必须包含的内容、需要突出的论点、不能说的内容和论述边界。相互独立的问题一起提出，有依赖的问题按顺序澄清。
-
-3. **复述需求。** 主 agent 判断需求已明确后，先完整复述，供用户核对；用户有补充或纠正时，继续澄清并更新复述。
-
-4. **等待明确执行授权。** 只有用户明确表示“可以写入”“可以执行”“可以开始写作”或同等意思后，主 agent 才开始准备写作 prompt、调用写作 sub-agent 并启动写作。
+2. **复述需求。** 主 agent 判断需求已明确后，先完整复述，供用户核对；用户有补充或纠正时，继续澄清并更新复述。
 
 
 ## 写作原则
@@ -45,35 +41,3 @@
 9.  不保留裸代码式表述，不用字体或格式命令保留代码表述。用自然语言说明实际方法及作用，生活型和背景类别采用准确、统一的中文；删除无必要科学信息的工程实现描述，保留正式数据库、模型、软件名称及植物学名。
 
 10. 正文和注释均不列实现精确版本、配置集标识、内部配置名、文件路径或下载路径，也不保留要求日后补齐这些信息的待补项；不得转存其他位置或补回。数据来源、覆盖、运行状态，以及年份、网格、缓冲、距离、阈值、分辨率、特征维度和训练抽样条件等必要研究信息仍须保留。
-
-
-## 防御性表达识别与修改
-
-### 典型特征
-
-1. 否定上下文没有提及的对象或观点，或与之划清界限。例：`X was outside the criteria.`、`X is not intended to represent Y.`、`X are not intrinsic types of Y.`
-
-2. 先提出上下文没有设定的目标，再说做不到或没做。例：`This study does not examine X.`、`Comparison with X requires further data.`
-
-3. 用途或范围声明，提前限定读者如何理解结果。例：`X is intended to inform Y.`、`X serves as guidance.`
-
-4. 预先否认可控性或可操作性。例：`X is beyond the direct control of managers.`、`X is not a directly adjustable input.`
-
-5. 用“X 做不到”代替“Y 能做到”，如 `X alone does not identify Z.` 应改为 `Y identifies Z.`；或在正面句后附加论证尾句说明某事物不够用，如 `..., illustrating why X alone may not reveal Z.`
-
-6. 同一个否定句式在全文反复出现。
-
-7. 局限声明出现在局限章节以外，或与局限章节内容重复。
-
-8. 用否定形式重复已正面说过的规则。例：前文已写 `using only measured records`，后文又写 `Imputed values were never reused as measured records.`
-
-9. 特征词（只用于定位候选句，出现不等于防御性表达）：`rather than`、`instead`、`whereas`、`but not`、`by themselves`、`alone`、`not intended to`、`does not examine`、`beyond the control`、`was outside`、`never`。
-
-需要人工判断：同一概念上叠加限定语（如 `model-relative`、`relative potential`、`model-defined`），只列出位置提示用户判断，不自动修改。
-
-
-### 防御性写作修改原则
-
-- 最小化修改：优先删去整句或半句；只有删除会破坏语法或指代时，才改写为正面陈述。
-- 删句后检查相邻句的指代（如 `these`、`this`）是否仍然成立。
-- 修改英文时同步修改对应的中文注释；改写遵守 PNAS 写作规则（不引入新的连字符）。
