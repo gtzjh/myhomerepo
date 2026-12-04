@@ -5,13 +5,13 @@ description: 按用户个人规则起草、重写、润色和翻译学术论文�
 
 # 流程
 
-加载 [通用写作规则](references/writing-general.md)，明确用户写作目标和写作规范
+加载 [通用写作规则](references/writing-general.md) 和 `references/writing-no-denfense.md`，明确用户写作目标和写作规范
 
-分配写作subagent，向其明确写作任务，为其加载 `$nature-writing` 技能，让它返回初稿
+分配写作subagent，向其明确写作任务，为其加载 `$nature-writing` 技能以及 `references/writing-no-denfense.md`，让它返回初稿
 
 如果写作任务是属于审稿人回复，则还需要其加载 `references/writing-response.md`
 
-分配一个新的润色subagent，让它调用 `$nature-polishing` 技能，对写作subagent输出的初稿内容进行润色，让它返回润色结果
+分配一个新的润色subagent，让它调用 `$nature-polishing` 技能以及 `references/writing-no-denfense.md`，对写作subagent输出的初稿内容进行润色，让它返回润色结果
 
 分派一个新的审核subagent，为其加载 `references/writing-no-denfense.md`，让他对写作结果进行审查，返回审查意见，交由原写作agent修改，然后再回到原润色subagent，最后再重新由审核subagent进行审查，直到内容符合要求
 
