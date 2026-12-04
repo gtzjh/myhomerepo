@@ -18,7 +18,7 @@
 pre-commit run --files path/to/file path/to/file
 ```
 
-干活之前先调用 `in-your-own-words` 复述一遍任务
+用你自己的话重新表述你认为用户的目标是什么，以及他们试图解决什么问题。
 
 - 明确验收项目，并分点简要描述每一项
 
