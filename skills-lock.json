@@ -50,13 +50,6 @@
       "source": "mattpocock/skills",
       "sourceType": "github"
     },
-    "in-your-own-words": {
-      "commit": "c3fd8951cf011a176f0885005688110bc66e4f8d",
-      "computedHash": "017efd169f3531506fe94b9d867ebfe7ffbca3674f1e380cb45e09155064b7da",
-      "skillPath": "skills/in-your-own-words/SKILL.md",
-      "source": "backnotprop/pstack",
-      "sourceType": "github"
-    },
     "nature-ref-verifier": {
       "commit": "efcd39d975ef7db817c9513e91ea83f6556739eb",
       "computedHash": "4503ebe94c7b22b13322567ef9711904a5b6cf5485e9818fd0cfc64beaf9d28b",
