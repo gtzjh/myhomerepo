@@ -1,12 +1,9 @@
 ---
 name: journal-filter
 description: >
-  Apply a strict, user-maintained journal allowlist to ARS literature
-  retrieval. Use only when the user includes the literal activation token
-  journal-filter or explicitly invokes $journal-filter. Never activate merely
-  because the user invokes ARS or requests literature retrieval. Overlay the
-  installed ARS deep-research literature stages in lit-review,
-  three-way-scan, full, and systematic-review modes.
+  Restrict ARS literature retrieval to the user's journal allowlist. Activate
+  only when the request contains the standalone token journal-filter or
+  explicitly invokes $journal-filter.
 disable-model-invocation: true
 ---
 

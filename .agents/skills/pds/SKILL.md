@@ -11,6 +11,3 @@ description: 编写或修改 Python 脚本或 Python 包中的 Python 代码时�
 - 涉及网络请求，优先使用 `tenacity` 来设置错误重试
 - 任何时候都优先使用 `Path` 包来进行文件操作而不是 `os`
 - 任何时候都让全局变量统一放在模块顶部并大写
-
-
-涉及数据处理代码测试时，调用 `$synthetic-data-workflow` skill，以构建或检查开发、测试用合成数据

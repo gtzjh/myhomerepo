@@ -1,6 +1,6 @@
 ---
 name: nature-writing
-description: Draft or restructure scientific manuscript arguments, sections, and initial-submission materials from author-provided evidence. Use for 论文写作、章节起草、论证重构、正文压缩、首次投稿材料. Use nature-polishing for language-only edits to existing prose. Post-decision correspondence belongs to the applicable reviewer-response workflow.
+description: Draft, restructure, or shorten scientific manuscripts using author-provided evidence. Prepare initial-submission materials. Use nature-polishing for language edits and a reviewer-response workflow for post-decision correspondence.
 disable-model-invocation: true
 ---
 
