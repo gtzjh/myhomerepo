@@ -2,6 +2,7 @@
 name: nature-ref-verifier
 description: >-
   从多个来源核对参考文献的书目信息，报告差异。支持单条或批量验证及 Zotero 同步修正。
+disable-model-invocation: false
 ---
 
 # nature-ref-verifier — 学术参考文献多源验证技能

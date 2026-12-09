@@ -4,4 +4,4 @@ interface:
   default_prompt: "Use $nature-polishing to revise this passage into concise Nature-leaning English without changing its factual meaning."
 
 policy:
-  allow_implicit_invocation: false
+  allow_implicit_invocation: true

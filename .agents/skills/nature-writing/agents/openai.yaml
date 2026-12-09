@@ -4,4 +4,4 @@ interface:
   default_prompt: "Use $nature-writing to draft a Nature-style manuscript section or initial-submission package from these materials."
 
 policy:
-  allow_implicit_invocation: false
+  allow_implicit_invocation: true

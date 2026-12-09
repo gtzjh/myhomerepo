@@ -1,7 +1,7 @@
 ---
 name: nature-writing
 description: Draft, restructure, or shorten scientific manuscripts using author-provided evidence. Prepare initial-submission materials. Use nature-polishing for language edits and a reviewer-response workflow for post-decision correspondence.
-disable-model-invocation: true
+disable-model-invocation: false
 ---
 
 # Scientific manuscript writing

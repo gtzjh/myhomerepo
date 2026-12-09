@@ -1,6 +1,7 @@
 ---
-name: writing-plans
+name: plan
 description: Use when you have a spec or requirements for a multi-step task, before touching code
+disable-model-invocation: true
 ---
 
 # Writing Plans
@@ -11,7 +12,7 @@ Write implementation plans for an engineer who has not seen this codebase or thi
 
 Do not include commit steps in plans or create commits as part of this workflow.
 
-**Announce at start:** "I'm using the writing-plans skill to create the implementation plan."
+**Announce at start in the user's language.** In Chinese, say "我会用 PLAN 技能编写实施计划。" In English, say "I'm using the PLAN skill to create the implementation plan."
 
 **Save plans to:** `.tmp/YYYYMMDD-HHMMSS-<task-name>/plan.md` relative to the project root.
 - Follow the user's requested location or the project's applicable location rules when specified.
@@ -67,7 +68,9 @@ independently testable deliverable.
 ```markdown
 # [Feature Name] Implementation Plan
 
-> Implement the plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
+> Execute the plan task by task. The coordinating agent tracks progress and
+> reviews acceptance evidence. Subagents must implement the tasks and run the
+> acceptance checks. Track each step with a checkbox (`- [ ]`).
 
 **Goal:** [One sentence describing what this builds]
 
@@ -215,14 +218,21 @@ If you find issues, fix them inline. No need to re-review — just fix and move 
 
 After saving and self-reviewing the completed plan as a Markdown file,
 link the actual saved document, briefly summarize the file changes and
-acceptance design, and offer the user both options:
+acceptance design, and offer the user both options below.
+
+In both options, the coordinating agent organizes the task order, tracks
+progress, and reviews and summarizes acceptance evidence. Subagents must
+perform all implementation work and run the acceptance checks. Start each task
+only after a subagent has been assigned to it.
 
 1. **Hand off to another agent:** Provide a copyable prompt for the user to
    give another agent. Include the actual project root and exact plan path
-   relative to that root, so the receiving agent can locate and read the
-   document, implement its tasks, and perform its acceptance checks.
+   relative to that root. State in the prompt that the receiving agent
+   coordinates execution and must assign the implementation work and
+   acceptance checks to subagents.
 2. **Execute here:** Ask whether the user wants to execute the plan directly.
-   If selected, the same agent that wrote the plan continues with implementation
-   and acceptance checks.
+   If selected, the same agent that wrote the plan coordinates execution.
+   The user assigns the subagents that will implement the tasks and run the
+   acceptance checks.
 
 Wait for the user's choice before starting implementation.

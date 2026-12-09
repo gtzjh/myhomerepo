@@ -4,4 +4,4 @@ interface:
   default_prompt: "Use $journal-filter to search the approved journal whitelist for literature on my topic."
 
 policy:
-  allow_implicit_invocation: true
+  allow_implicit_invocation: false

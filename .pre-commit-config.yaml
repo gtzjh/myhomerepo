@@ -35,14 +35,23 @@ repos:
       - id: lintr
         name: lintr check
         entry: >-
-          Rscript -e 'failed <- FALSE;
-          for (file in commandArgs(trailingOnly = TRUE)) {
-            lints <- lintr::lint(file);
+          Rscript -e 'renv::load(project = ".");
+          changed <- commandArgs(trailingOnly = TRUE);
+          r_pattern <- "[.][Rr]$";
+          files <- grep(r_pattern, changed, value = TRUE);
+          if (".lintr" %in% changed) {
+            files <- c(files, list.files(c("src", "tests"), pattern = r_pattern,
+              full.names = TRUE, recursive = TRUE, all.files = TRUE));
+          };
+          files <- files[utils::file_test("-f", files)];
+          failed <- FALSE;
+          for (file in unique(normalizePath(files))) {
+            lints <- lintr::lint(file, cache = FALSE);
             print(lints);
             failed <- failed || length(lints) > 0L;
           };
           quit(status = as.integer(failed))'
-        files: '\.[Rr]$'
+        files: '(\.[Rr]$|^\.lintr$)'
         exclude: '^renv/'
         language: unsupported
         require_serial: true

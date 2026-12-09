@@ -2,3 +2,6 @@ interface:
   display_name: "project manager"
   short_description: "按项目语言选择共享配置，确认项目规则与钩子选项，预览影响后应用"
   default_prompt: "请用 $project-manager 查看当前项目，给出初始化或更新、编程语言和 pre-commit 的推荐选项，等我选择后预览配置改动。"
+
+policy:
+  allow_implicit_invocation: false

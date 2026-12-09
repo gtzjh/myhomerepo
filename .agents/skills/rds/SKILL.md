@@ -1,18 +1,25 @@
 ---
 name: rds
 description: 编写或修改 R 脚本或 R 包中的 R 代码时使用
+disable-model-invocation: false
 ---
 
 ## 通用强制规则
 
 - 在项目内优先用 `renv` 管理 R 依赖，以 R 或 Rscript 运行代码。排除 conda 及其他第三方环境管理器运行 R 的方式。
-- 字符串插值用 `glue` 而不使用 `paste0`
-- 控制台日志用 `logger` 而不适用 `message`、`cat` 和 `print`
-- 数据处理优先用 `tidyverse` 而不是 `base-R`
-- 绘图优先用 `ggplot2` 而不是 `base-R`
-- 沿用项目的依赖声明、目录和调用方式。按需用 `pkg::fun()`，禁用 `require()` 加载包。可配置值放在现有配置、形参或模块常量中，仅在用户要求时加入命令行接口及 `commandArgs()`。仅在仓库或用户要求时用 `setwd()`，可复用分析脚本将装包留给项目环境。
+- 字符串插值只能用 `glue` 而不得使用 `paste0`
+- 控制台的输入只用 `logger` 或者 `message`，不使用`cat` 和 `print`
+- 按需用 `pkg::fun()`
+- 禁用 `require()` 加载包
+- 可配置值放在现有配置、形参或模块常量中，仅在用户要求时加入命令行接口及 `commandArgs()`
+- 仅在仓库或用户要求时用 `setwd()`，可复用分析脚本将装包留给项目环境。
 - 管道遵循项目惯例；未指定且最低 R 版本支持时优先用原生 `|>`（R 4.1 起）。改写 magrittr 管道前核对占位符与求值方式。
 - 修改条件表达式时，核对向量长度、短路和缺失传播。数值数据中的 `NaN %in% NA` 为假，而 `is.na(NaN)` 为真，调整前确认数据所需的缺失定义。
+- 数据处理优先用 `tidyverse` 的内置数据格式、内置数据结构、内置函数、默认写法等，而不是 `base-R` 的风格
+- 引用其他 r 模块或文件时，使用 `source(file.path("xxx"))` 这样的写法
+- 确保所有的 `source` 命令都在模块的顶部，而出现在函数内部
+- 绘图优先用 `ggplot2` 而不是 `base-R`
+- 数据框只能使用 `tibble` 而不能使用 `data.frame` 格式
 
 ## 测试
 

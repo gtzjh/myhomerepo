@@ -24,10 +24,17 @@ npx skills remove <skill name> -g   # 全局删除已分发的技能（如`~/.ag
 *需要手动触发的技能*
 
 | 使用场景 | 手动触发的技能 |
-|---|---|
-| 对一个领域开展文献调研 | `/deep-research` |
-| 不清楚自己想要什么，或担心执行前考虑不周 | `/grilling` |
-| 像专家一样提问 | `/i-am-not-sure`（`/grilling` 的增强版） |
-| 初始化或更新项目 | `/project-manager` |
-| 避免弄脏主工作区 | `/worktree` |
-| 去除 AI 废话 | `/unslop` |
+| --- | --- |
+| 开展文献调研、核查来源并综合证据 | `$deep-research` |
+| 将 ARS 文献检索限定在预设期刊名单内 | `$journal-filter` |
+| 解读单篇论文并获取中文阅读笔记 | `$read-paper` |
+| 需求还不清楚，先梳理目标并整理成可复制的提示词 | `$i-am-not-sure` |
+| 需求已明确，需要列出文件改动和验收标准，形成实施计划 | `$plan` |
+| 初始化或更新项目共享配置 | `$project-manager` |
+| 审视代码架构，找出值得重构的模块 | `$improve-codebase-architecture` |
+| 复盘一次编程会话，找出可改进的项目规则或开发工具 | `$retro` |
+| 按个人规则起草或修改学术论文、撰写审稿回复 | `$writing` |
+| 去掉文本中的 AI 套话，保留原意 | `$unslop` |
+| 把 LaTeX 文稿转换为可编辑的 Word 文档 | `$tex2docx` |
+
+`$grilling` 和 `$worktree` 可自动触发。前者适合通过追问检验方案，后者适合为任务创建独立工作区。

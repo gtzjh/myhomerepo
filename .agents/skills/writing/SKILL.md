@@ -1,6 +1,7 @@
 ---
 name: writing
 description: 按用户个人规则起草、重写、润色和翻译学术论文，撰写审稿回复，并编辑论文 LaTeX。仅在用户显式调用 writing 时使用。
+disable-model-invocation: true
 ---
 
 # 流程

@@ -1,7 +1,7 @@
 ---
 name: nature-polishing
 description: Polish, translate, or shorten academic prose without changing meaning or evidence strength. Fix manuscript LaTeX layout. Use nature-writing for new sections or argument restructuring.
-disable-model-invocation: true
+disable-model-invocation: false
 ---
 
 # Academic polishing

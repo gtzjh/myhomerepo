@@ -1,6 +1,7 @@
 ---
 name: pds
 description: 编写或修改 Python 脚本或 Python 包中的 Python 代码时使用
+disable-model-invocation: false
 ---
 
 - 任何时候都优先使用面向过程的函数式开发，除非用户的要求只能通过面向对象的方式实现

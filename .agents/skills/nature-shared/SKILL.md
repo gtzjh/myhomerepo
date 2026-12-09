@@ -1,6 +1,7 @@
 ---
 name: nature-shared
 description: Supply core guidance and journal formats to other Nature skills. Load only requested files. Do not invoke independently.
+disable-model-invocation: false
 ---
 
 # Nature Shared References

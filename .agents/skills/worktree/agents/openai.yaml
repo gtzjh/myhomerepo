@@ -4,4 +4,4 @@ interface:
   default_prompt: "Use $worktree to prepare a task worktree in the project's .worktrees/ directory and verify its branch, path, and base commit."
 
 policy:
-  allow_implicit_invocation: true
+  allow_implicit_invocation: false
