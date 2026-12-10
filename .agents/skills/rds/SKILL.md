@@ -16,11 +16,17 @@ disable-model-invocation: false
 - 管道遵循项目惯例；未指定且最低 R 版本支持时优先用原生 `|>`（R 4.1 起）。改写 magrittr 管道前核对占位符与求值方式。
 - 修改条件表达式时，核对向量长度、短路和缺失传播。数值数据中的 `NaN %in% NA` 为假，而 `is.na(NaN)` 为真，调整前确认数据所需的缺失定义。
 - 数据处理优先用 `tidyverse` 的内置数据格式、内置数据结构、内置函数、默认写法等，而不是 `base-R` 的风格
-- 引用其他 r 模块或文件时，使用 `source(file.path("xxx"))` 这样的写法
 - 绘图优先用 `ggplot2` 而不是 `base-R`
 - 数据框只能使用 `tibble` 而不能使用 `data.frame` 格式
+- 拼接原子向量使用 `vctrs::vec_c(..., .ptype = ...)` 显式指定类型，不使用 `c()`；空向量、预分配和索引序列可使用 `integer()`、`double()`、`character()`、`logical()`、`seq_len()`、`seq_along()` 等基础函数。
+- 普通列表使用 `list()`；需要动态收集参数、展开列表或动态命名时使用 `rlang::list2()`；需要约束列表元素类型时使用 `vctrs::list_of(..., .ptype = ...)`。
+- `rlang` 按需用于 tidy evaluation、表达式操作和结构化错误处理，不作为常规原子向量构造工具。
+- 对 `data.frame`、`tibble` 和普通列表按名称读写时，使用完整名称精确匹配，禁止用 `x$name` 直接取值或用 `x$name <- value` 赋值。
+  - 提取单列用 `dplyr::pull(tbl, "column")`，列名存于字符串变量时用 `dplyr::pull(tbl, !!col_name)`。按字符向量选列用 `dplyr::select(tbl, tidyselect::all_of(cols))`，新增或修改列用 `dplyr::mutate()`。
+  - 在 `filter()`、`mutate()` 等函数的数据掩码中，固定列名可用 `.data$column`，列名存于字符串变量时用 `.data[[col_name]]`。
+  - 读取列表元素时，缺项应报错就用 `purrr::chuck(x, "field")`，缺项或值为 `NULL` 时需要默认值就用 `purrr::pluck(x, "field", .default = fallback)`。新增或替换顶层元素用 `x <- purrr::list_assign(x, field = value)`，删除元素用 `x <- purrr::list_assign(x, field = rlang::zap())`。
 
-- 使用 `source()` 调用外部 R 模块
+- 引用其他 R 模块或文件时，使用 `source(file.path("xxx"))` 这样的写法
 - 确保所有的 `source()` 命令都在 R 模块的顶部，不能放在函数内部
 - 允许被调用的函数的所有函数都被注入到全局环境中，不允许使用 `environment()` 或 `local` 命令
 - 使用 `.function_name()` 来对私有函数命名
