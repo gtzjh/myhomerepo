@@ -29,7 +29,7 @@ npx skills remove <skill name> -g   # 全局删除已分发的技能（如`~/.ag
 | 将 ARS 文献检索限定在预设期刊名单内 | `$journal-filter` |
 | 解读单篇论文并获取中文阅读笔记 | `$read-paper` |
 | 需求还不清楚，先梳理目标并整理成可复制的提示词 | `$i-am-not-sure` |
-| 需求已明确，需要列出文件改动和验收标准，形成实施计划 | `$plan` |
+| 需求已明确，需要列出文件改动和验收标准，形成实施计划 | `$writing-plan` |
 | 初始化或更新项目共享配置 | `$project-manager` |
 | 审视代码架构，找出值得重构的模块 | `$improve-codebase-architecture` |
 | 复盘一次编程会话，找出可改进的项目规则或开发工具 | `$retro` |

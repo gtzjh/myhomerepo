@@ -1,6 +1,0 @@
-interface:
-  display_name: "Plan"
-  short_description: "Create implementation plans from specs or requirements"
-  default_prompt: "使用 $plan，根据我提供的需求编写实施计划，列出文件改动和验收标准。"
-policy:
-  allow_implicit_invocation: false

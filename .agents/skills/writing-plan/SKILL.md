@@ -1,5 +1,5 @@
 ---
-name: plan
+name: writing-plan
 description: Use when you have a spec or requirements for a multi-step task, before touching code
 disable-model-invocation: true
 ---

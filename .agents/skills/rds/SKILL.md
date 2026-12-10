@@ -17,9 +17,13 @@ disable-model-invocation: false
 - 修改条件表达式时，核对向量长度、短路和缺失传播。数值数据中的 `NaN %in% NA` 为假，而 `is.na(NaN)` 为真，调整前确认数据所需的缺失定义。
 - 数据处理优先用 `tidyverse` 的内置数据格式、内置数据结构、内置函数、默认写法等，而不是 `base-R` 的风格
 - 引用其他 r 模块或文件时，使用 `source(file.path("xxx"))` 这样的写法
-- 确保所有的 `source` 命令都在模块的顶部，而出现在函数内部
 - 绘图优先用 `ggplot2` 而不是 `base-R`
 - 数据框只能使用 `tibble` 而不能使用 `data.frame` 格式
+
+- 使用 `source()` 调用外部 R 模块
+- 确保所有的 `source()` 命令都在 R 模块的顶部，不能放在函数内部
+- 允许被调用的函数的所有函数都被注入到全局环境中，不允许使用 `environment()` 或 `local` 命令
+- 使用 `.function_name()` 来对私有函数命名
 
 ## 测试
 
