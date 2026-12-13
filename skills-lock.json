@@ -14,13 +14,6 @@
       "source": "Imbad0202/academic-research-skills",
       "sourceType": "github"
     },
-    "grilling": {
-      "commit": "255351f0a1d3a3a1b6fcf87200c1110f5e8c5777",
-      "computedHash": "485451958784497cd4c4dbea13cb5bbb579da58fac0d0e45f3bcb310fab68ac7",
-      "skillPath": "skills/productivity/grilling/SKILL.md",
-      "source": "mattpocock/skills",
-      "sourceType": "github"
-    },
     "improve-codebase-architecture": {
       "commit": "255351f0a1d3a3a1b6fcf87200c1110f5e8c5777",
       "computedHash": "f0820b18426a7d9a6c823a890988ba0ac70bf0fd596d30d7ef07c88558728c23",
