@@ -6,6 +6,10 @@ disable-model-invocation: true
 
 # 流程
 
+写作之前，先看看目标文件（如 `.tex`文件）同目录下是否有内容完整的 `DESIGN.md` 文档，如果没有，就从本技能的 [assets\DESIGN.md](DESIGN)  找到模板，要求要求用户先创建，并自己填写其中的关键信息。或调用 `$grilling` 技能协助用户打磨文章结构并完成 `DESIGN.md` 文档。
+
+如果目标文件同目录下已经有完整的 `DESIGN.md` 文档，则严格遵循该文档的设计来完成写作任务
+
 加载 [通用写作规则](references/writing-general.md) 和 `references/writing-no-denfense.md`，明确用户写作目标和写作规范
 
 分配写作subagent，向其明确写作任务，为其加载 `$nature-writing` 技能以及 `references/writing-no-denfense.md`，让它返回初稿
