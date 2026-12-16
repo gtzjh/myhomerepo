@@ -815,11 +815,6 @@ __MACOSX/
 .AppleDouble
 .LSOverride
 
-# 原配置中的特殊名称规则
-Icon[
-.HFS+ Private Directory Data[
-]
-
 # Resource forks
 ._*
 
