@@ -21,7 +21,7 @@ disable-model-invocation: true
    | 通用 | `.gitignore` |
    | Python | `ruff.toml`、`mypy.ini`、`.pylintrc`、`.semgrep.yml` |
    | R | `air.toml`、`jarl.toml`、`.lintr` |
-   | LaTeX | `badness.toml`、`.semgrep.yml` |
+   | LaTeX | `.semgrep.yml` |
    | 用户选中 pre-commit | `.pre-commit-config.yaml` |
 
 4. **从目标现状逐文件比较到共享版本。** 从目标项目根目录执行。给 `diff` 传入 `-u` 和两个文件路径，左侧是目标当前生效的内容，右侧是共享文件。输出中以 `-` 开头的内容行来自左侧，以 `+` 开头的内容行来自右侧。下面以 Ruff 为例，按实际配置入口选一条命令，替换为本次比较的文件路径。
