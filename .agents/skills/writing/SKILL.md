@@ -12,7 +12,7 @@ disable-model-invocation: true
 
 加载 [通用写作规则](references/writing-general.md) 和 `references/writing-no-denfense.md`，明确用户写作目标和写作规范
 
-分配写作subagent，向其明确写作任务，为其加载 `$nature-writing` 技能以及 `references/writing-no-denfense.md`，让它返回初稿
+分配写作subagent，向其明确写作任务，为其加载 `references/writing-no-denfense.md`，让它返回初稿
 
 如果写作任务是属于审稿人回复，则还需要其加载 `references/writing-response.md`
 
