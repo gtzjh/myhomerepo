@@ -62,7 +62,7 @@ select = [
 ignore = [
     "D206", "D207", "D208", "D300",
     "TD003",
-    "S101",
+    "PT009",
     "DOC501",
     "COM812", "ISC001",
     "B006", "B023",
@@ -111,7 +111,9 @@ ignore-one-line-docstrings = true
 ban-relative-imports = "all"
 
 [lint.flake8-tidy-imports.banned-api]
-"contextlib".msg = "Do not import or use contextlib."
+"pydantic.validate_call".msg = "Do not use Pydantic to validate function arguments."
+"pydantic.validate_arguments".msg = "Do not use Pydantic to validate function arguments."
+"pydantic.v1.validate_arguments".msg = "Do not use Pydantic to validate function arguments."
 "typing.TYPE_CHECKING".msg = "Do not use TYPE_CHECKING."
 "typing_extensions.TYPE_CHECKING".msg = "Do not use TYPE_CHECKING."
 
@@ -123,14 +125,8 @@ force-single-line = true
 single-line-exclusions = ["collections.abc", "typing", "typing_extensions"]
 
 [lint.per-file-ignores]
-"test_*.py" = [
-    "S101",
-    "PLR2004",
-]
-"*_test.py" = [
-    "S101",
-    "PLR2004",
-]
+"test_*.py" = ["PLR2004"]
+"*_test.py" = ["PLR2004"]
 
 [format]
 preview = false

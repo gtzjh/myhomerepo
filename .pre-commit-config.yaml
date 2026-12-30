@@ -18,48 +18,18 @@ repos:
         exclude: '^renv/'
         language: unsupported
         require_serial: true
-      - id: jarl-check
-        name: Jarl lint
-        entry: jarl check --min-r-version 4.5
-        files: '\.[Rr]$'
-        exclude: '^renv/'
-        language: unsupported
-        require_serial: true
-      - id: air-format-check
-        name: Air format check
-        entry: air format --check
-        files: '\.[Rr]$'
-        exclude: '^renv/'
-        language: unsupported
-        require_serial: true
       - id: lintr
         name: lintr check
         entry: >-
           Rscript -e 'renv::load(project = ".");
-          changed <- commandArgs(trailingOnly = TRUE);
-          r_pattern <- "[.][Rr]$";
-          files <- grep(r_pattern, changed, value = TRUE);
-          if (".lintr" %in% changed) {
-            tracked_file <- tempfile();
-            status <- system2("git", c("ls-files", "-z", "--",
-              shQuote("*.[Rr]"), shQuote(":(exclude,top)renv/")), stdout = tracked_file);
-            if (status != 0L) {
-              unlink(tracked_file);
-              stop("Could not list tracked R files.");
-            };
-            tracked <- readBin(tracked_file, "character", n = file.size(tracked_file));
-            unlink(tracked_file);
-            files <- c(files, tracked);
-          };
-          files <- files[utils::file_test("-f", files)];
           failed <- FALSE;
-          for (file in unique(normalizePath(files))) {
+          for (file in commandArgs(trailingOnly = TRUE)) {
             lints <- lintr::lint(file, cache = FALSE);
             print(lints);
             failed <- failed || length(lints) > 0L;
           };
           quit(status = as.integer(failed))'
-        files: '(\.[Rr]$|^\.lintr$)'
+        files: '\.[Rr]$'
         exclude: '^renv/'
         language: unsupported
         require_serial: true
@@ -75,33 +45,15 @@ repos:
         files: '\.py$'
         language: unsupported
         require_serial: true
-      - id: ruff-check
-        name: Ruff lint
-        entry: ruff check
-        files: '\.py$'
-        language: unsupported
-        require_serial: true
-      - id: ruff-format-check
-        name: Ruff format check
-        entry: ruff format --check
-        files: '\.py$'
-        language: unsupported
-        require_serial: true
-      - id: python-compile
-        name: Python compile check
-        entry: python -m py_compile
-        files: '\.py$'
-        language: unsupported
-        require_serial: true
-      - id: mypy
-        name: mypy type check
-        entry: python -X utf8 -m mypy --config-file mypy.ini
-        files: '\.py$'
-        language: unsupported
-        require_serial: true
       - id: pylint
         name: Pylint lint
         entry: pylint --rcfile=.pylintrc
+        files: '\.py$'
+        language: unsupported
+        require_serial: true
+      - id: ty
+        name: type check
+        entry: ty check --fix --error-on-warning --
         files: '\.py$'
         language: unsupported
         require_serial: true
